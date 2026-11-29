@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useState, useCallback } from 'react';
@@ -156,9 +157,37 @@ export default function FacilityDetailPage() {
     setError('');
   }
 
+  const BOARD_CANCEL_TEXT = {
+    en: 'You are cancelling a booking made by another member. The owner will be notified by e-mail and in the app. Optional note for the owner (e.g. "Board meeting"):',
+    es: 'Va a cancelar una reserva de otro miembro. El propietario recibirá un aviso por e-mail y en la aplicación. Nota opcional para el propietario (p. ej. "Reunión de la Junta"):',
+    fr: 'Vous annulez la réservation d’un autre membre. Le propriétaire sera prévenu par e-mail et dans l’application. Note facultative (p. ex. « Réunion du conseil ») :',
+    de: 'Sie stornieren die Reservierung eines anderen Mitglieds. Der Eigentümer wird per E-Mail und in der App benachrichtigt. Optionale Notiz (z. B. „Vorstandssitzung“):',
+  };
+
   async function handleCancel(id) {
-    if (!window.confirm(t(lang, 'confirmDeletePost'))) return;
-    await supabase.from('facility_bookings').delete().eq('id', id);
+    const target = bookings.find((x) => x.id === id);
+    const isOthers = target && target.user_id !== session.user.id && profile.role === 'board';
+
+    if (isOthers) {
+      // Člen výboru ruší cudziu rezerváciu: server ju zruší a upozorní majiteľa (e-mail + správa v aplikácii).
+      const note = window.prompt(BOARD_CANCEL_TEXT[lang] || BOARD_CANCEL_TEXT.en, 'Board meeting');
+      if (note === null) return; // zrušené, nič sa nestalo
+      const res = await fetch('/api/notify-booking-cancelled', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${session.access_token}`,
+        },
+        body: JSON.stringify({ bookingId: id, reason: note }),
+      });
+      if (!res.ok) {
+        setError('Cancellation failed. Please try again.');
+        return;
+      }
+    } else {
+      if (!window.confirm(t(lang, 'confirmDeletePost'))) return;
+      await supabase.from('facility_bookings').delete().eq('id', id);
+    }
     if (editingId === id) cancelEdit();
     load();
   }
