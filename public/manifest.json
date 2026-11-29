@@ -1,9 +1,17 @@
 {
   "name": "Mi Hacienda Owners App",
   "short_name": "Mi Hacienda",
+  "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "launch_handler": {
+    "client_mode": [
+      "navigate-existing",
+      "auto"
+    ]
+  },
+  "handle_links": "preferred",
   "background_color": "#3B4A3A",
   "theme_color": "#143B4D",
   "icons": [
