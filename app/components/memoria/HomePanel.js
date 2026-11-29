@@ -7,27 +7,32 @@ import { useEffect, useMemo, useState } from 'react';
 import { supabase } from '../../../lib/supabaseClient';
 import { formatDate } from '../../../lib/formatDate';
 import { mt, todayIso, addDaysIso, formatMoney, formatMoneyRound, relativeDue, OPEN_TASK_STATUSES } from '../../../lib/memoriaI18n';
-import { Pill, DemoPill, StatTile } from './MemoriaUi';
+import { Pill, DemoPill, KpiTile, useIsPhone } from './MemoriaUi';
+import { activePositions, isMyTask } from '../../../lib/memoriaMyTasks';
 import AlertsBar from './AlertsBar';
 import { buildTimeline } from './timeline';
 import { meetingChecks } from './MeetingsPanel';
+
+const LOCALES = { en: 'en-GB', es: 'es-ES', fr: 'fr-FR', de: 'de-DE' };
 
 const KIND_TONE = { obligation: 'harbor', statutory: 'ochre', task: 'neutral', contract: 'green' };
 
 export default function HomePanel({ lang, profile, refreshKey, onOpenTab }) {
   const [data, setData] = useState(null);
+  const isPhone = useIsPhone();
 
   useEffect(() => {
     let active = true;
     (async () => {
       const year = todayIso().slice(0, 4);
-      const [tRes, oRes, mRes, cRes, iRes, aRes] = await Promise.all([
-        supabase.from('memoria_tasks').select('id, title, due_date, status, is_demo, decision_id'),
+      const [tRes, oRes, mRes, cRes, iRes, aRes, mandRes] = await Promise.all([
+        supabase.from('memoria_tasks').select('id, title, due_date, status, is_demo, decision_id, executor_role, executor_name, supervisor_name'),
         supabase.from('memoria_obligations').select('*').eq('active', true),
         supabase.from('memoria_meetings').select('*').order('meeting_on', { ascending: true }),
         supabase.from('memoria_contracts').select('id, subject, ends_on, auto_renew, notice_period_days, status, is_demo').eq('status', 'active'),
         supabase.from('memoria_invoices').select('total_amount, currency, category, invoice_date').gte('invoice_date', `${year}-01-01`),
         supabase.from('memoria_activity').select('*').order('id', { ascending: false }).limit(6),
+        supabase.from('memoria_mandates').select('profile_id, position, starts_on, ends_on, ended_on'),
       ]);
       const actors = [...new Set((aRes.data || []).map((r) => r.actor_id).filter(Boolean))];
       const { data: profiles } = actors.length
@@ -42,6 +47,7 @@ export default function HomePanel({ lang, profile, refreshKey, onOpenTab }) {
         contracts: cRes.data || [],
         invoices: iRes.data || [],
         activity: aRes.data || [],
+        mandates: mandRes.data || [],
         names: Object.fromEntries((profiles || []).map((p) => [p.id, p.full_name])),
       });
     })();
@@ -55,6 +61,9 @@ export default function HomePanel({ lang, profile, refreshKey, onOpenTab }) {
     const today = todayIso();
     const openTasks = data.tasks.filter((t) => OPEN_TASK_STATUSES.includes(t.status));
     const overdue = openTasks.filter((t) => t.due_date && t.due_date < today);
+    const me = { fullName: profile?.full_name || '', positions: activePositions(data.mandates, profile?.id, today) };
+    const mine = openTasks.filter((t) => isMyTask(t, me));
+    const mineOverdue = mine.filter((t) => t.due_date && t.due_date < today);
     const resolutionTasks = data.tasks.filter((t) => t.decision_id && t.status !== 'cancelled');
     const timeline = buildTimeline(
       { obligations: data.obligations, meetings: data.meetings, tasks: openTasks, contracts: data.contracts },
@@ -72,6 +81,8 @@ export default function HomePanel({ lang, profile, refreshKey, onOpenTab }) {
     return {
       openTasks,
       overdue,
+      mine,
+      mineOverdue,
       resolutionTasks,
       resolutionDone: resolutionTasks.filter((t) => t.status === 'done').length,
       timeline,
@@ -82,37 +93,56 @@ export default function HomePanel({ lang, profile, refreshKey, onOpenTab }) {
       maxCat: cats.length ? cats[0][1] : 0,
       nextMeeting,
     };
-  }, [data, lang]);
+  }, [data, lang, profile]);
 
   const firstName = (profile?.full_name || '').split(' ')[0];
+  const dateText = new Date().toLocaleDateString(LOCALES[lang] || 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  const hasMine = view && view.mine.length > 0;
 
   return (
     <div className="space-y-6">
-      <p className="text-ink/70">{mt(lang, 'homeGreeting', { name: firstName })}</p>
+      <div>
+        <p className="text-sm text-ink/60 first-letter:uppercase">{mt(lang, 'homeDateGreeting', { date: dateText, name: firstName })}</p>
+        <h2 className="font-display text-3xl text-harbor mt-1">{mt(lang, 'todayTitle')}</h2>
+      </div>
 
       {view && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          <StatTile
-            label={`${mt(lang, 'kpiOpenTasks')}${view.overdue.length ? ` · ${mt(lang, 'kpiOverdue', { n: view.overdue.length })}` : ''}`}
-            value={view.openTasks.length}
-            tone={view.overdue.length ? 'red' : 'neutral'}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <KpiTile
+            value={hasMine ? view.mine.length : view.openTasks.length}
+            tone={(hasMine ? view.mineOverdue.length : view.overdue.length) ? 'red' : 'neutral'}
+            label={mt(lang, hasMine ? 'tileMyTasks' : 'tileOpenTasks')}
+            sub={[
+              (hasMine ? view.mineOverdue.length : view.overdue.length)
+                ? mt(lang, 'tileOverdue', { n: hasMine ? view.mineOverdue.length : view.overdue.length })
+                : mt(lang, 'tileNoneOverdue'),
+              hasMine ? mt(lang, 'tileBoardOpen', { n: view.openTasks.length }) : null,
+            ].filter(Boolean).join(' · ')}
             onClick={() => onOpenTab('tasks')}
           />
-          <StatTile label={mt(lang, 'kpiNext30')} value={view.timeline.length} tone={view.timeline.length ? 'ochre' : 'neutral'} onClick={() => onOpenTab('calendar')} />
-          <StatTile
-            label={`${mt(lang, 'kpiContracts')}${view.ending.length ? ` · ${mt(lang, 'kpiContractsEnding', { n: view.ending.length })}` : ''}`}
+          <KpiTile
+            value={view.timeline.length}
+            tone={view.timeline.length ? 'ochre' : 'neutral'}
+            label={mt(lang, 'tileDeadlines')}
+            sub={mt(lang, 'tileNext30')}
+            onClick={() => onOpenTab('calendar')}
+          />
+          <KpiTile
             value={data.contracts.length}
+            label={mt(lang, 'tileContracts')}
+            sub={view.ending.length ? mt(lang, 'tileEnding', { n: view.ending.length }) : mt(lang, 'tileNoneEnding')}
             onClick={() => onOpenTab('contracts')}
           />
-          <StatTile
-            label={`${mt(lang, 'kpiSpendYear', { year: data.year })} · ${mt(lang, 'kpiInvoices', { n: view.invoiceCount })}`}
+          <KpiTile
             value={formatMoneyRound(view.total, 'EUR', lang)}
+            label={mt(lang, 'tileSpent', { year: data.year })}
+            sub={mt(lang, 'tileInvoices', { n: view.invoiceCount })}
             onClick={() => onOpenTab('report')}
           />
         </div>
       )}
 
-      <AlertsBar lang={lang} refreshKey={refreshKey} onOpenTab={onOpenTab} />
+      <AlertsBar lang={lang} refreshKey={refreshKey} onOpenTab={onOpenTab} limit={isPhone ? 3 : 12} />
 
       {view && (
         <div className="grid md:grid-cols-2 gap-4">
@@ -156,7 +186,7 @@ export default function HomePanel({ lang, profile, refreshKey, onOpenTab }) {
           </div>
 
           {/* Najbližších 30 dní */}
-          <div className="card p-4">
+          <div className="card p-4 hidden sm:block">
             <div className="flex items-center justify-between mb-2">
               <p className="text-sm font-semibold text-harbor">📅 {mt(lang, 'next30')}</p>
               <button className="text-xs text-harbor hover:underline" onClick={() => onOpenTab('calendar')}>{mt(lang, 'seeAll')} →</button>
@@ -181,7 +211,7 @@ export default function HomePanel({ lang, profile, refreshKey, onOpenTab }) {
           </div>
 
           {/* Výdavky podľa kategórie */}
-          <div className="card p-4">
+          <div className="card p-4 hidden sm:block">
             <p className="text-sm font-semibold text-harbor mb-2">💶 {mt(lang, 'spendByCategory', { year: data.year })}</p>
             {view.cats.length === 0 ? (
               <p className="text-sm text-ink/60">{mt(lang, 'noSpend')}</p>
@@ -203,7 +233,7 @@ export default function HomePanel({ lang, profile, refreshKey, onOpenTab }) {
           </div>
 
           {/* Posledná aktivita */}
-          <div className="card p-4">
+          <div className="card p-4 hidden sm:block">
             <div className="flex items-center justify-between mb-2">
               <p className="text-sm font-semibold text-harbor">🕒 {mt(lang, 'recentActivity')}</p>
               <button className="text-xs text-harbor hover:underline" onClick={() => onOpenTab('activity')}>{mt(lang, 'seeAll')} →</button>
@@ -226,7 +256,7 @@ export default function HomePanel({ lang, profile, refreshKey, onOpenTab }) {
         </div>
       )}
 
-      <div className="flex justify-center gap-3 flex-wrap">
+      <div className="hidden sm:flex justify-center gap-3 flex-wrap">
         <button className="btn-primary" onClick={() => onOpenTab('ask')}>💬 {mt(lang, 'tabAsk')}</button>
         <button className="btn-secondary" onClick={() => onOpenTab('handover')}>📦 {mt(lang, 'openHandover')}</button>
       </div>

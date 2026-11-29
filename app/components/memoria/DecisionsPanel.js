@@ -37,7 +37,7 @@ function toForm(decision) {
   return form;
 }
 
-export default function DecisionsPanel({ lang, onChanged }) {
+export default function DecisionsPanel({ lang, onChanged, start = null }) {
   const [decisions, setDecisions] = useState([]);
   const [suppliers, setSuppliers] = useState([]);
   const [links, setLinks] = useState([]);
@@ -92,6 +92,11 @@ export default function DecisionsPanel({ lang, onChanged }) {
     }
     return true;
   });
+
+  // Otvorené z „Pridať“: rovno nový formulár.
+  useEffect(() => {
+    if (start?.kind === 'new') openNew();
+  }, [start?.at]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function openNew() {
     setForm({ ...EMPTY_FORM, decided_on: todayIso() });

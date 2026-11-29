@@ -55,7 +55,7 @@ function daysUntil(iso) {
   return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(ty, tm - 1, td)) / 86400000);
 }
 
-export default function ContractsPanel({ lang, onChanged }) {
+export default function ContractsPanel({ lang, onChanged, start = null }) {
   const [contracts, setContracts] = useState([]);
   const [suppliers, setSuppliers] = useState([]);
   const [decisions, setDecisions] = useState([]);
@@ -116,6 +116,12 @@ export default function ContractsPanel({ lang, onChanged }) {
       ...contractSheets(lang, visible, { supplierName, tenderTitle, decisionById }),
     ]);
   }
+
+  // Otvorené z „Pridať“: nový formulár, prípadne predvyplnený z dokumentu, ktorý prečítala AI.
+  useEffect(() => {
+    if (start?.kind === 'new') openNew();
+    if (start?.kind === 'read' && start.read) applyRead(start.read);
+  }, [start?.at]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function openNew() {
     setForm(EMPTY_FORM);

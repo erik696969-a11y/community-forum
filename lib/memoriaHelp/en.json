@@ -1,38 +1,54 @@
 {
   "open": {
     "title": "Open Memoria and find your way around",
-    "summary": "Where Memoria is, how the tabs are organised and how to get back to the start.",
-    "keywords": "open start begin login enter where find menu tabs navigate navigation move around home first time beginner how to use",
+    "summary": "Where Memoria is, the five main buttons and how to reach every other screen.",
+    "keywords": "open start begin login enter where find menu tabs navigate navigation move around home first time beginner how to use more everything tiles bottom bar phone mobile",
     "steps": [
       "Sign in to Mi Hacienda as usual.",
-      "In the dark bar at the top of any page, click \"Memoria\" (next to the small tree icon). You can also go to \"Admin\" and click the first button, \"Memoria\".",
-      "Memoria always opens on the tab \"🏠 Today\".",
-      "Below the title you see a row of tabs in three groups: \"Governance\" (meetings, decisions, tasks, deadlines), \"Suppliers & spending\" (suppliers, quotes, contracts, invoices, budget) and \"Reports\" (Ask Memoria, Overview, Handover pack, Activity, Export, Help).",
-      "Click a tab to open it. The tab you are in has an orange line under it.",
-      "To come back to the start, click \"🏠 Today\". If you reload the page, Memoria also returns to \"Today\"."
+      "Click \"Memoria\" in the dark bar at the top of any page (next to the small tree icon). On a phone, open the menu of Mi Hacienda and tap \"Memoria\". You can also go to \"Admin\" and click \"Memoria\".",
+      "Memoria always opens on \"Today\".",
+      "There are five main buttons, the same on the computer (in a bar under the title) and on the phone (in a bar at the bottom of the screen): \"Today\", \"Tasks\", \"+ Add\", \"Ask\" and \"More\".",
+      "Everything else is under \"More\": tiles for Decisions, Meetings, Calendar, Suppliers, Contracts, Invoices, Reports and more. Click a tile to open it.",
+      "To go back to the tiles, click \"← Everything\" above the screen. To go back to the start, click \"Today\"."
     ],
     "tips": [
       "Only board members can see Memoria. Owners never see it.",
-      "Memoria uses the language you chose in the top bar (EN, ES, FR, DE).",
+      "Memoria uses the language of your profile (on the computer also the EN, ES, FR, DE switch in the top bar).",
       "Lost? Click \"❓ Help\" and type your question in your own words."
     ]
   },
   "today": {
     "title": "Understand the Today screen",
-    "summary": "What the first screen shows: key numbers, what needs attention, the next meeting and the next 30 days.",
-    "keywords": "today home dashboard overview summary start screen what needs attention alerts warnings red orange dot next meeting deadlines spending recent activity",
+    "summary": "What the four tiles, \"Needs attention\" and the next meeting tell you.",
+    "keywords": "today home start dashboard overview summary tiles boxes numbers needs attention alerts warnings red dot next meeting my tasks deadlines spending",
     "steps": [
-      "Click \"🏠 Today\".",
-      "At the top you see four boxes with numbers: \"Open tasks\", \"Deadlines in 30 days\", \"Active contracts\" and \"Spent in\" this year. Click a box to open the tab behind it.",
-      "Below is \"🔔 Needs attention\": a list of things that need action, for example an overdue task or a contract whose notice deadline is close. A red dot means urgent or overdue, orange means coming up, grey is information.",
-      "Click any line in \"Needs attention\" to go straight to the record.",
+      "Click \"Today\".",
+      "At the top you see four tiles: \"My tasks\" (tasks in your name; if you have none, all open tasks), \"Deadlines\" (next 30 days), \"Active contracts\" and \"Spent in\" this year. Click a tile to open the screen behind it.",
+      "Below is \"🔔 Needs attention\": things that need action, for example an overdue task or a contract whose notice deadline is close. A red dot means urgent or overdue, orange means coming up, grey is information.",
+      "On a phone only the first three lines are shown; click \"See all\" to see the whole list. Click any line to go straight to the record.",
       "The card \"🗓️ Next meeting\" shows the next planned meeting and whether the invitation deadline is met. Click it to open the meeting.",
-      "The card \"📅 Next 30 days\" lists upcoming deadlines. \"See all →\" opens the Calendar.",
-      "\"💶 Spending in\" shows this year's invoices by category, and \"🕒 Recent activity\" shows the latest changes.",
-      "At the bottom, the buttons \"💬 Ask Memoria\" and \"📦 Prepare handover pack\" open those tools."
+      "On the computer you also see \"📅 Next 30 days\", \"💶 Spending in\" (this year by category) and \"🕒 Recent activity\"."
     ],
     "tips": [
       "Memoria only reports facts from the records. It never tells the board what to decide."
+    ]
+  },
+  "add": {
+    "title": "Add anything: photo or PDF, or by hand",
+    "summary": "One button for everything you record: Memoria recognises invoices, contracts and minutes and fills in the form.",
+    "keywords": "add new record enter input photo picture camera scan pdf upload document recognise recognize invoice contract minutes quote plus button create where do i add",
+    "steps": [
+      "Click \"+ Add\" (the orange button in the middle of the bar).",
+      "To record a document, click \"Camera\" (on a phone) to take a photo, or \"Choose file\" to pick a PDF or photo.",
+      "Wait a few seconds while Memoria recognises the document and reads it.",
+      "An invoice or a contract opens its form already filled in. Minutes open the minutes import in Meetings. Check every field, add what is missing and click \"Save\". The file is attached automatically.",
+      "A quote must belong to a tender: Memoria shows a button to open \"Tenders & quotes\", where you use \"Upload quotes\".",
+      "To type something yourself, click a tile under \"Or add by hand\": Task, Decision, Meeting, Invoice, Contract or Supplier. The empty form opens straight away."
+    ],
+    "tips": [
+      "Nothing is saved until you press \"Save\". Memoria suggests, the board confirms.",
+      "If Memoria cannot tell what the document is, choose the right tile by hand; you can attach the file in the form.",
+      "Files can be up to 10 MB (PDF, JPG, PNG or WEBP)."
     ]
   },
   "demo": {
@@ -54,7 +70,7 @@
     "summary": "Type a question and Memoria answers from its records and the Statutes, and can show you where to click.",
     "keywords": "ask question chat assistant ai search find answer how where what who when cost history why explain help me",
     "steps": [
-      "Click the tab \"💬 Ask Memoria\" (or the button \"💬 Ask Memoria\" on Today).",
+      "Click \"Ask\" (on a phone, in the bar at the bottom).",
       "Before your first question you see example questions. Click one to try it.",
       "Or type your own question in the box at the bottom, in your own words. For example: \"Where can I see all quotes for pool cleaning, and how do I compare them?\"",
       "Click \"Ask\" (or press Enter). Wait a few seconds while \"Memoria is looking through the records…\" is shown.",
@@ -73,7 +89,7 @@
     "summary": "Every resolution gets a person responsible, a board member who checks it, and a deadline.",
     "keywords": "task todo to do follow up follow-up action resolution responsible deadline due date assign who does what create new add",
     "steps": [
-      "Click the tab \"✅ Follow-up\".",
+      "Click \"Tasks\".",
       "Click \"+ New task\" (right side, above the list).",
       "Type the \"Title\", for example \"Ask 3 quotes for the garage door\".",
       "In \"Resolution / decision\", choose the decision this task comes from (if there is one).",
@@ -83,23 +99,25 @@
       "Click \"Save\". The task now appears in the list, in the Calendar, on Today and in the weekly e-mail."
     ],
     "tips": [
-      "Tasks are also created automatically when you import minutes or record a decision from a meeting."
+      "Tasks are also created automatically when you import minutes or record a decision from a meeting.",
+      "Faster from anywhere: click \"+ Add\" and then the tile \"Task\"."
     ]
   },
   "task-progress": {
     "title": "Record progress on a task, mark it blocked or done",
-    "summary": "Change the status of a task and keep a short history of what happened.",
-    "keywords": "task progress update status done finished complete blocked stuck note history in progress close task mark done",
+    "summary": "See your own tasks, mark them done and keep a short history of what happened.",
+    "keywords": "task progress update status done finished complete blocked stuck note history in progress close task mark done my tasks mine whole board",
     "steps": [
-      "Click the tab \"✅ Follow-up\" and find the task (use \"Search…\" if the list is long).",
-      "To add a note: click \"▸ Show details\" on the task, type in the box under \"Progress\" (for example \"3 quotes requested, answers by 15/10\") and click \"Add note\".",
-      "To change the status: use the small drop-down on the right of the task card.",
-      "Choose \"In progress\" when work starts. A small window asks for an optional note; click OK.",
-      "Choose \"Blocked\" if it is stuck. You must type why; the task then appears in \"Needs attention\".",
-      "Choose \"Done\" when it is finished. Memoria records today's date as \"Completed on\" and moves the task to \"Done\"."
+      "Click \"Tasks\". You first see \"Mine\": tasks where your name is the person doing it or checking it. \"Whole board\" shows all open tasks, \"Done\" the finished ones.",
+      "Tasks are grouped: \"Overdue\", \"Next 7 days\", \"Later\" and \"No due date\".",
+      "When a task is finished, click \"✓ Done\" on its card. A small window asks for an optional note; click OK. Memoria records today's date as \"Completed on\".",
+      "To add a note, click \"Add note\", type in the box under \"Progress\" (for example \"3 quotes requested, answers by 15/10\") and click \"Add note\" next to it.",
+      "To set \"In progress\" or \"Blocked\", use the status drop-down (on a phone: click \"▸ Show details\" first). For \"Blocked\" you must type why; the task then appears in \"Needs attention\".",
+      "Use \"Search…\" if the list is long."
     ],
     "tips": [
-      "The four boxes at the top (\"Open\", \"Overdue\", \"Blocked\", \"Done\") are filters: click one to see only those tasks. Click \"All\" to see everything."
+      "Memoria finds \"your\" tasks by your full name in \"Name / company\" or \"Checked by\", or by your role (president, vice-president). Write full names in tasks so everyone sees their own.",
+      "On the computer the four boxes \"Open\", \"Overdue\", \"Blocked\", \"Done\" also work as filters."
     ]
   },
   "obligation-new": {
@@ -107,7 +125,7 @@
     "summary": "Memoria reminds the board of inspections, insurance renewals and other recurring duties.",
     "keywords": "calendar deadline recurring obligation inspection insurance renewal lift elevator fire extinguisher pool certificate legal duty reminder yearly monthly annual",
     "steps": [
-      "Click the tab \"📅 Calendar\".",
+      "Click \"More\", then the tile \"Calendar\".",
       "Click \"+ New obligation\" (right side).",
       "Type the \"Title\", for example \"Lift inspection\".",
       "Choose the \"Category\" (for example \"Technical inspection\" or \"Insurance\").",
@@ -125,7 +143,7 @@
     "summary": "Record that it was done, with evidence; Memoria moves the next date forward.",
     "keywords": "calendar obligation done completed inspection passed certificate evidence issues found next date mark as done",
     "steps": [
-      "Click the tab \"📅 Calendar\", then the switch \"Recurring obligations\".",
+      "Click \"More\", then the tile \"Calendar\", then the switch \"Recurring obligations\".",
       "Find the obligation and click \"✓ Mark as done\".",
       "Check the date in \"Done on\".",
       "In \"Evidence (certificate, report no.)\" type the certificate or report number.",
@@ -142,7 +160,7 @@
     "summary": "Create the meeting, let Memoria suggest agenda items from open matters and check the legal deadlines.",
     "keywords": "meeting plan new board meeting junta general meeting agm agenda order of the day invitation convocation suggest agenda schedule",
     "steps": [
-      "Click the tab \"🗓️ Meetings\".",
+      "Click \"More\", then the tile \"Meetings\".",
       "Click \"+ New meeting\".",
       "Type the \"Title\", choose the \"Type\" (board meeting or general meeting), the \"Date\" and optionally \"Time\" and \"Place / link\".",
       "Click \"Save\". The agenda of the new meeting opens.",
@@ -153,7 +171,8 @@
     ],
     "tips": [
       "When the invitation has been sent, click \"Edit\" and fill \"Invitation sent on\"; the check turns green.",
-      "Board meetings need 8 days' notice, general meetings 15 days (Statutes)."
+      "Board meetings need 8 days' notice, general meetings 15 days (Statutes).",
+      "Faster from anywhere: click \"+ Add\" and then the tile \"Meeting\"."
     ]
   },
   "meeting-print": {
@@ -161,7 +180,7 @@
     "summary": "Memoria prepares a printable invitation and minutes; you can also save them as PDF.",
     "keywords": "print invitation convocation minutes acta pdf save meeting paper send owners",
     "steps": [
-      "Click the tab \"🗓️ Meetings\".",
+      "Click \"More\", then the tile \"Meetings\".",
       "On the meeting, click \"▸ Agenda\".",
       "Click \"🖨 Print invitation\". Your browser's print window opens.",
       "Choose a printer, or choose \"Save as PDF\" as the destination to get a file.",
@@ -176,12 +195,12 @@
     "summary": "Write the outcome of each agenda item and turn decisions into records and follow-up tasks.",
     "keywords": "meeting outcome result held after the meeting record decision minutes agenda item vote resolution follow-up task",
     "steps": [
-      "Click the tab \"🗓️ Meetings\", find the meeting and click \"Edit\".",
+      "Click \"More\", then the tile \"Meetings\", find the meeting and click \"Edit\".",
       "Set \"Status\" to \"Held\", fill \"Present\" and \"Quorum reached\", then click \"Save\".",
       "Click \"▸ Agenda\". Each item now has an \"Outcome\" box.",
       "Type what was decided and click \"Save outcome\".",
       "For a decision, click \"⚖️ Record as decision\". It is saved in \"⚖️ Decisions\".",
-      "Memoria asks whether to create a follow-up task. Click OK; the task appears in \"✅ Follow-up\"."
+      "Memoria asks whether to create a follow-up task. Click OK; the task appears in \"Tasks\"."
     ],
     "tips": [
       "Faster: if the minutes are already written, use \"📄 Import minutes (AI)\" instead (see the guide \"Import the minutes of a meeting\")."
@@ -192,7 +211,7 @@
     "summary": "Upload the approved minutes; the AI proposes agenda points, decisions and tasks with deadlines; you check and save.",
     "keywords": "minutes acta import upload pdf word document transcript teams ai read meeting decisions tasks deadlines automatically",
     "steps": [
-      "Click the tab \"🗓️ Meetings\".",
+      "Click \"More\", then the tile \"Meetings\".",
       "Click \"📄 Import minutes (AI)\" (at the top, or inside a meeting's agenda).",
       "Click \"📎 Choose file (PDF, Word or photo)\" and choose the approved minutes. You can also paste the text and click \"🤖 Read the pasted text\".",
       "Wait up to a minute while \"AI is reading the minutes…\" is shown.",
@@ -204,7 +223,8 @@
     ],
     "tips": [
       "Nothing is saved until you click save. The AI only copies what the minutes say; it does not add or judge anything.",
-      "Tick \"Mark as DEMO (sample data)\" when you only want to try it."
+      "Tick \"Mark as DEMO (sample data)\" when you only want to try it.",
+      "Faster: click \"+ Add\", then \"Camera\" or \"Choose file\". Memoria recognises the document and opens this form already filled in."
     ]
   },
   "decision-new": {
@@ -212,7 +232,7 @@
     "summary": "The decision log: what was decided, by whom, why, the options considered and the votes.",
     "keywords": "decision resolution record agreement acuerdo vote approved board decided why reason options log register new",
     "steps": [
-      "Click the tab \"⚖️ Decisions\".",
+      "Click \"More\", then the tile \"Decisions\".",
       "Click \"+ New decision\".",
       "Type the \"Title\" and check the \"Date of decision\".",
       "Choose \"Decided by\" (for example \"Board\" or \"General Meeting\").",
@@ -223,7 +243,8 @@
     ],
     "tips": [
       "Decisions are also created from a meeting (\"⚖️ Record as decision\") and from imported minutes.",
-      "Use \"Search…\" at the top to find old decisions by any word."
+      "Use \"Search…\" at the top to find old decisions by any word.",
+      "Faster from anywhere: click \"+ Add\" and then the tile \"Decision\"."
     ]
   },
   "decision-link": {
@@ -233,7 +254,7 @@
     "steps": [
       "Tender: open \"🧾 Tenders & quotes\", click \"Edit\" on the tender, choose the decision in \"Approved by decision\", click \"Save\".",
       "Contract: open \"📑 Contracts\", click \"Edit\", choose the decision in \"Approved by decision\", click \"Save\".",
-      "Task: in \"✅ Follow-up\", when you create or edit a task, choose the decision in \"Resolution / decision\".",
+      "Task: in \"Tasks\", when you create or edit a task, choose the decision in \"Resolution / decision\".",
       "On the decision card you then see \"✅ Follow-up tasks\" with how many are done.",
       "Later, click \"Edit\" on the decision and fill \"Looking back: how did it work out?\" and \"Reviewed on\".",
       "If the decision was replaced, change \"Status\" (for example \"Superseded\") and explain in \"Status note\"."
@@ -245,7 +266,7 @@
     "summary": "Who holds which position and since when; give a new board member access to Memoria.",
     "keywords": "board member mandate position president vice-president new member access give access add user elected term",
     "steps": [
-      "Click the tab \"👥 Board & mandates\".",
+      "Click \"More\", then the tile \"Board & mandates\".",
       "Click \"+ New mandate\".",
       "Choose the person's \"Mi Hacienda account\" (their name fills in), or type the \"Name\".",
       "Choose the \"Position\" (for example \"President\").",
@@ -263,7 +284,7 @@
     "keywords": "mandate end remove access leave board resign handover new board outgoing former member revoke",
     "steps": [
       "First give access to the new board members (see \"Record a board member's mandate and give access\").",
-      "Click the tab \"👥 Board & mandates\".",
+      "Click \"More\", then the tile \"Board & mandates\".",
       "On the outgoing member's card click \"Edit\", fill \"Actual end (resignation, removal)\" if the mandate ended early, and click \"Save\".",
       "The card moves to \"Previous mandates\" and a red button \"Remove board access\" appears.",
       "Click \"Remove board access\" and confirm. The person stays an owner in Mi Hacienda but no longer sees Memoria."
@@ -278,7 +299,7 @@
     "summary": "Weekly summary, deadline reminders and the monthly report by e-mail.",
     "keywords": "email e-mail reminders notifications weekly summary monthly report digest switch off unsubscribe sample stop emails",
     "steps": [
-      "Click the tab \"👥 Board & mandates\" and scroll to the bottom, to \"✉️ Email reminders\".",
+      "Click \"More\", then the tile \"Board & mandates\" and scroll to the bottom, to \"✉️ Email reminders\".",
       "Tick or untick \"Send me Memoria reminders by email\". The change is saved at once.",
       "To see what the e-mails look like, click \"Send me a sample summary now\" or \"Send me the monthly report now\".",
       "Check your inbox for the message."
@@ -293,7 +314,7 @@
     "summary": "Follow claims and disputes: amounts, status, and the next step with its deadline.",
     "keywords": "claim insurance dispute complaint warranty legal lawyer case damage leak supplier conflict recover money next step",
     "steps": [
-      "Click the tab \"🛡️ Claims & disputes\".",
+      "Click \"More\", then the tile \"Claims & disputes\".",
       "Click \"+ New case\".",
       "Choose the \"Type\" (for example \"Insurance claim\") and type the \"Title\".",
       "In \"Other party\" type the insurer or company. Never type an owner's name.",
@@ -310,7 +331,7 @@
     "summary": "Record a company the community works with, including the conflict-of-interest check.",
     "keywords": "supplier new add company provider contractor vendor firm conflict of interest check tax id nif cif contact",
     "steps": [
-      "Click the tab \"🏢 Suppliers\".",
+      "Click \"More\", then the tile \"Suppliers\".",
       "Click \"+ New supplier\".",
       "Type the \"Company name\" and choose the \"Category\" (for example \"Pools\").",
       "Fill \"Tax ID (NIF/CIF)\", \"Contact person\", \"Phone\" and \"Email\".",
@@ -319,7 +340,8 @@
     ],
     "tips": [
       "Suppliers are also created automatically when the AI reads a quote, contract or invoice.",
-      "An active supplier without the check appears in \"Needs attention\"."
+      "An active supplier without the check appears in \"Needs attention\".",
+      "Faster from anywhere: click \"+ Add\" and then the tile \"Supplier\"."
     ]
   },
   "supplier-find": {
@@ -327,7 +349,7 @@
     "summary": "Search and filter the list of suppliers, and see their ratings and decisions.",
     "keywords": "find search supplier list pool companies gardening electrician plumber filter category contact phone who is our",
     "steps": [
-      "Click the tab \"🏢 Suppliers\".",
+      "Click \"More\", then the tile \"Suppliers\".",
       "Type a name or word in \"Search…\", or choose a category in \"Category: All\" (for example \"Pools\").",
       "Use \"Status: All\" to see only \"Active\" suppliers.",
       "Click \"▸ Show details\" on a supplier to see its tax ID, notes, ratings and \"Related decisions\"."
@@ -341,7 +363,7 @@
     "summary": "Give stars and a comment, so future boards know how a supplier performed.",
     "keywords": "rate rating stars review evaluate supplier performance quality comment score",
     "steps": [
-      "Click the tab \"🏢 Suppliers\" and find the supplier.",
+      "Click \"More\", then the tile \"Suppliers\" and find the supplier.",
       "Click \"▸ Show details\".",
       "Under \"Ratings\", click \"+ Add rating\".",
       "Choose the stars in \"Rating\", write a \"Comment\" and check the \"Date\".",
@@ -354,7 +376,7 @@
     "summary": "One record per job: collect several quotes, compare them and record the choice.",
     "keywords": "tender new job quotes request for quotes bids offers compare prices licitacion concurso start collect budget pool cleaning maintenance",
     "steps": [
-      "Click the tab \"🧾 Tenders & quotes\".",
+      "Click \"More\", then the tile \"Tenders & quotes\".",
       "Click \"+ New tender\".",
       "Type the \"Title\", for example \"Pool maintenance 2027\", and a \"Description\" of the job.",
       "Optionally type the \"Category\" and the \"Approved budget\".",
@@ -370,7 +392,7 @@
     "summary": "Upload up to 5 quote PDFs or photos; the AI reads supplier, price, VAT and conditions; you check and save.",
     "keywords": "add quote upload pdf photo offer budget presupuesto ai read scan supplier price vat conditions quotes new",
     "steps": [
-      "Click the tab \"🧾 Tenders & quotes\" and find the tender.",
+      "Click \"More\", then the tile \"Tenders & quotes\" and find the tender.",
       "Click \"▸ Show details\".",
       "Click \"🤖 Upload quotes (AI reads them)\" and choose up to 5 files (PDF or photo).",
       "Wait 10–20 seconds while the AI reads them.",
@@ -388,7 +410,7 @@
     "summary": "Where the quotes are, how to see them side by side and open the original PDFs.",
     "keywords": "find see all quotes offers bids prices pool cleaning pool maintenance where are the quotes list tender compare ofertas presupuestos piscina limpieza",
     "steps": [
-      "Click the tab \"🧾 Tenders & quotes\".",
+      "Click \"More\", then the tile \"Tenders & quotes\".",
       "In \"Search…\" type a word from the job, for example \"pool\".",
       "Click \"▸ Show details\" on the tender. The table \"Quotes\" lists every quote, cheapest first, with the labels \"lowest\" and \"over budget\".",
       "Click \"📄 PDF\" next to a quote to open the original document.",
@@ -405,7 +427,7 @@
     "summary": "With two or more quotes, the AI compares prices per year, risks, missing information and the procedure. It never chooses.",
     "keywords": "analysis analyse analyze compare quotes which is cheaper best offer comparison ai evaluate risks questions for suppliers price per year",
     "steps": [
-      "Click the tab \"🧾 Tenders & quotes\", find the tender and click \"▸ Show details\".",
+      "Click \"More\", then the tile \"Tenders & quotes\", find the tender and click \"▸ Show details\".",
       "Check the \"Quotes\" table. A warning appears if some prices include VAT and others do not.",
       "In the box \"🔎 Quote analysis (AI)\", click \"Analyse the quotes (AI)\".",
       "Wait 20–40 seconds.",
@@ -423,7 +445,7 @@
     "keywords": "choose winner select supplier award decided reason why chosen close tender selection",
     "steps": [
       "First record the board's decision in \"⚖️ Decisions\".",
-      "Click the tab \"🧾 Tenders & quotes\", find the tender and click \"▸ Show details\".",
+      "Click \"More\", then the tile \"Tenders & quotes\", find the tender and click \"▸ Show details\".",
       "In the \"Quotes\" table, click \"Choose this one\" on the chosen quote.",
       "A window asks \"Why is this supplier chosen?\". Type the reason and click OK.",
       "The tender becomes \"Decided\".",
@@ -439,7 +461,7 @@
     "summary": "Record a contract with dates, automatic renewal and notice period; Memoria reminds you before the notice deadline.",
     "keywords": "contract new add upload pdf agreement service contract renewal automatic notice period end date supplier ai read",
     "steps": [
-      "Click the tab \"📑 Contracts\".",
+      "Click \"More\", then the tile \"Contracts\".",
       "With the PDF: click \"🤖 Upload contract (AI reads it)\" and choose the file. Wait up to a minute; the form opens already filled in.",
       "Without the PDF: click \"+ New contract\".",
       "Check or fill \"Supplier\", \"Subject\", \"Starts\" and \"Ends\".",
@@ -448,7 +470,8 @@
       "Click \"Save\". When the AI read a file, the file is attached to the contract."
     ],
     "tips": [
-      "If the supplier is not in Memoria yet, click \"+ Create supplier\" in the green box."
+      "If the supplier is not in Memoria yet, click \"+ Create supplier\" in the green box.",
+      "Faster: click \"+ Add\", then \"Camera\" or \"Choose file\". Memoria recognises the document and opens this form already filled in."
     ]
   },
   "contract-notice": {
@@ -456,7 +479,7 @@
     "summary": "Memoria calculates the last day to cancel a contract that renews automatically, and reminds you.",
     "keywords": "notice cancel terminate contract renewal deadline last day to give notice end contract expire expiring auto renew",
     "steps": [
-      "Click the tab \"📑 Contracts\".",
+      "Click \"More\", then the tile \"Contracts\".",
       "Contracts that renew by themselves show \"↻ Renews automatically\".",
       "When the deadline is less than 60 days away, the card shows a red \"Give notice by\" with the date.",
       "The same dates appear in \"📅 Calendar\" (\"Last day to give notice\") and in \"Needs attention\" on Today.",
@@ -471,7 +494,7 @@
     "summary": "Upload the administrator's Excel, CSV or PDF list; Memoria matches suppliers and categories; you check and import.",
     "keywords": "import invoices administrator export excel csv xlsx pdf list monthly upload facturas load spending accounts",
     "steps": [
-      "Click the tab \"💶 Invoices\".",
+      "Click \"More\", then the tile \"Invoices\".",
       "Click \"📥 Import from the administrator\".",
       "Click \"Choose a file\" and choose the administrator's file (Excel, CSV, PDF or photo). You can also paste the table and click \"Read pasted text\".",
       "For Excel or CSV: check which column is the date, supplier, invoice number and total, look at the \"Preview\" and click \"Continue\".",
@@ -489,21 +512,23 @@
     "summary": "The AI reads a single invoice and fills in the form; you check and save.",
     "keywords": "invoice new add one single photo pdf scan receipt bill factura ai read manual",
     "steps": [
-      "Click the tab \"💶 Invoices\".",
+      "Click \"More\", then the tile \"Invoices\".",
       "Click \"🤖 Invoice from photo or PDF\" and choose the file.",
       "Wait up to a minute; the form \"New invoice\" opens already filled in.",
       "Check every field: supplier, \"Invoice no.\", \"Invoice date\", amounts, \"Category\" and \"Paid from\".",
       "Click \"Save\". The file is attached to the invoice.",
       "Without a file: click \"+ New invoice\" and type the values; only \"Total\" is required."
     ],
-    "tips": []
+    "tips": [
+      "Faster: click \"+ Add\", then \"Camera\" or \"Choose file\". Memoria recognises the document and opens this form already filled in."
+    ]
   },
   "invoice-urgent": {
     "title": "Urgent unbudgeted expense and its ratification",
     "summary": "Mark an urgent expense approved by the President and Administrator, and record when the board ratified it.",
     "keywords": "urgent emergency repair unbudgeted expense ratify ratification article 30 president administrator approve after",
     "steps": [
-      "Click the tab \"💶 Invoices\" and find the invoice.",
+      "Click \"More\", then the tile \"Invoices\" and find the invoice.",
       "Click \"Edit\" and tick \"Urgent unbudgeted expense\".",
       "Explain in \"Why it was urgent\" and click \"Save\". The invoice shows \"Urgent · Not yet ratified\" and is suggested for the next meeting's agenda.",
       "After the board ratifies it (record the decision), click \"Edit\" again on the invoice.",
@@ -518,7 +543,7 @@
     "summary": "Filter invoices by year, category, supplier or payment status; the total of the list is shown.",
     "keywords": "find invoices search filter year category supplier paid unpaid pending total how much did we spend cost spending",
     "steps": [
-      "Click the tab \"💶 Invoices\".",
+      "Click \"More\", then the tile \"Invoices\".",
       "Type a supplier, number or word in \"Search…\".",
       "Use \"Year: All\", \"Category: All\", \"Payment status: All\" and \"Paid from: All\" to narrow the list.",
       "Above the list, \"Total of the invoices shown\" gives the sum.",
@@ -551,7 +576,7 @@
     "summary": "Enter the approved budget and its lines; Memoria compares them with the invoices.",
     "keywords": "budget annual approved presupuesto category lines planned actual over budget spending forecast pace",
     "steps": [
-      "Click the tab \"💰 Budget & reserve\" and choose the \"Year\".",
+      "Click \"More\", then the tile \"Budget & reserve\" and choose the \"Year\".",
       "Click \"+ Record the budget\".",
       "Fill \"Name\", \"Approved total (EUR)\", \"Approved on\" and \"Approved by decision\", then click \"Save\".",
       "For each category: choose it in \"Add category…\", type the amount and click \"+ Add\".",
@@ -567,7 +592,7 @@
     "summary": "Record the opening balance and movements; Memoria compares the balance with the legal minimum.",
     "keywords": "reserve fund fondo de reserva balance minimum legal 10 percent contribution withdrawal opening balance",
     "steps": [
-      "Click the tab \"💰 Budget & reserve\" and scroll to \"🏦 Reserve fund\".",
+      "Click \"More\", then the tile \"Budget & reserve\" and scroll to \"🏦 Reserve fund\".",
       "Click \"+ Add movement\".",
       "For the start, choose \"Type\" = \"Opening balance\", the \"Date\" and the \"Amount (EUR)\" given by the administrator. Click \"Save\".",
       "Later, add \"Contribution\", \"Interest\" or \"Withdrawal\" movements that have no invoice.",
@@ -581,7 +606,7 @@
     "summary": "One click: what happened since the last meeting – decisions, tasks, invoices and payments, budget, new suppliers, tenders, contracts, claims and what comes next.",
     "keywords": "report meeting board preparation summary last month since last meeting monthly what happened overview briefing agenda documents paid invoices budget new suppliers decisions print pdf email",
     "steps": [
-      "Click the tab \"🗒️ Meeting report\" (group \"Reports\").",
+      "Click \"More\", then the tile \"Meeting report\".",
       "Memoria selects the period since the last board meeting. You can also click \"Last month\" or \"Last 30 days\", or set \"From\" and \"To\".",
       "Read the report: the key figures at the top, then 1. Decisions, 2. Follow-up of tasks, 3. Invoices and payments, 4. Budget and reserve fund, 5. New suppliers, 6. Tenders and quotes, 7. Contracts, 8. Claims and disputes, 9. Meetings and what comes next.",
       "Click \"🖨 Print / PDF\" to print it or save it as PDF for the meeting.",
@@ -599,7 +624,7 @@
     "summary": "Which companies worked for us, their contracts, whether quotes were compared, why each was chosen and what is missing.",
     "keywords": "overview report category period gardening pools history companies contracts quotes compared why chosen missing information print csv",
     "steps": [
-      "Click the tab \"📊 Overview\".",
+      "Click \"More\", then the tile \"Overview\".",
       "Choose the \"Category\" (for example \"Pools\").",
       "Set \"From\" and \"To\". The report updates at once.",
       "Read the cards: each contract with duration, amount, number of quotes and \"Why chosen\".",
@@ -613,7 +638,7 @@
     "summary": "One document with everything a new board needs on day one.",
     "keywords": "handover new board new president transition summary pack document print pdf continuity",
     "steps": [
-      "Click \"📦 Prepare handover pack\" on Today, or the tab \"📦 Handover pack\".",
+      "Click \"More\", then the tile \"Handover pack\" (on the computer also \"📦 Prepare handover pack\" on Today).",
       "Wait a moment while it is prepared.",
       "Click \"🖨 Print / PDF\" and choose a printer or \"Save as PDF\".",
       "Section 10 lists what must be handed over outside the system (keys, bank signatures, original documents)."
@@ -625,7 +650,7 @@
     "summary": "Every change in Memoria is logged automatically and cannot be edited or deleted.",
     "keywords": "activity log history who changed what audit trail deleted edited when changes who changed modified edited contract record person user",
     "steps": [
-      "Click the tab \"🕒 Activity\".",
+      "Click \"More\", then the tile \"Activity\".",
       "Changes are grouped by day: time, name, what was added, updated or deleted.",
       "For updates, \"Changed:\" lists the fields.",
       "Click \"Load older\" at the bottom to see earlier changes."
@@ -637,7 +662,7 @@
     "summary": "Visits, days, time, records added or changed and AI requests per board member, for any period – and everything as Excel.",
     "keywords": "usage use statistics who worked how much time hours visits logins activity per person member trial evaluation report export excel log who made records",
     "steps": [
-      "Click the tab \"📈 Usage\" (group \"Reports\").",
+      "Click \"More\", then the tile \"Usage\".",
       "Choose the period: \"Trial Oct–Dec 2026\", \"This month\", \"Last 30 days\", \"Since the start\", or set \"From\" and \"To\" yourself.",
       "The table shows for each board member: \"Visits\", \"Days used\", \"Time (h:mm)\", records \"Added\", \"Changed\" and \"Deleted\", \"AI requests\" and the \"Last visit\". The last row is the total.",
       "Click \"⬇ Excel: summary, visits and all changes\" to download everything for that period.",
@@ -654,7 +679,7 @@
     "summary": "One ZIP with all records in Excel and all attached documents, independent of the app.",
     "keywords": "export download backup copy zip excel all data documents archive save everything",
     "steps": [
-      "Click the tab \"💾 Export\".",
+      "Click \"More\", then the tile \"Export\".",
       "Click \"💾 Download everything (ZIP)\".",
       "Wait while it is prepared; with many documents it can take a few minutes.",
       "Save the ZIP in a safe place, for example the community's own drive."

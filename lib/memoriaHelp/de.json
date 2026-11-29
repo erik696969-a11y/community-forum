@@ -1,38 +1,54 @@
 {
   "open": {
     "title": "Memoria öffnen und sich zurechtfinden",
-    "summary": "Wo Memoria ist, wie die Reiter aufgebaut sind und wie Sie zum Anfang zurückkommen.",
-    "keywords": "öffnen oeffnen offnen start anfang anmelden einloggen wo finden menü menue reiter tabs navigation zurechtfinden startseite erstes mal einsteiger anleitung bedienung open start menu tabs navigate",
+    "summary": "Wo Memoria ist, die fünf Hauptschaltflächen und wie Sie jeden anderen Bildschirm erreichen.",
+    "keywords": "öffnen oeffnen offnen start anfang anmelden einloggen wo finden menü menue reiter tabs navigation zurechtfinden startseite erstes mal einsteiger anleitung bedienung mehr alles kacheln leiste unten handy telefon mobil",
     "steps": [
       "Melden Sie sich wie gewohnt bei Mi Hacienda an.",
-      "Klicken Sie in der dunklen Leiste oben auf jeder Seite auf \"Memoria\" (neben dem kleinen Baum-Symbol). Sie können auch auf \"Verwaltung\" gehen und dort auf die erste Schaltfläche \"Memoria\" klicken.",
-      "Memoria öffnet sich immer mit dem Reiter \"🏠 Heute\".",
-      "Unter dem Titel sehen Sie eine Reihe von Reitern in drei Gruppen: \"Führung\" (Sitzungen, Entscheidungen, Aufgaben, Fristen), \"Lieferanten & Ausgaben\" (Lieferanten, Angebote, Verträge, Rechnungen, Budget) und \"Berichte\" (Memoria fragen, Übersicht, Übergabepaket, Aktivität, Export, Hilfe).",
-      "Klicken Sie auf einen Reiter, um ihn zu öffnen. Der aktuelle Reiter ist orange unterstrichen.",
-      "Um zum Anfang zurückzukehren, klicken Sie auf \"🏠 Heute\". Wenn Sie die Seite neu laden, kehrt Memoria ebenfalls zu \"Heute\" zurück."
+      "Klicken Sie in der dunklen Leiste oben auf jeder Seite auf \"Memoria\" (neben dem kleinen Baum). Auf dem Handy öffnen Sie das Menü von Mi Hacienda und tippen auf \"Memoria\". Sie können auch unter \"Admin\" auf \"Memoria\" klicken.",
+      "Memoria öffnet sich immer mit \"Heute\".",
+      "Es gibt fünf Hauptschaltflächen, gleich auf dem Computer (in einer Leiste unter dem Titel) und auf dem Handy (in einer Leiste unten am Bildschirm): \"Heute\", \"Aufgaben\", \"+ Hinzufügen\", \"Fragen\" und \"Mehr\".",
+      "Alles andere finden Sie unter \"Mehr\": Kacheln für Entscheidungen, Sitzungen, Fristen, Lieferanten, Verträge, Rechnungen, Berichte und mehr. Klicken Sie auf eine Kachel, um sie zu öffnen.",
+      "Zurück zu den Kacheln kommen Sie mit \"← Alles\" über dem Bildschirm. Zurück zum Anfang mit \"Heute\"."
     ],
     "tips": [
       "Nur Vorstandsmitglieder sehen Memoria. Eigentümer sehen es nie.",
-      "Memoria verwendet die Sprache, die Sie in der oberen Leiste gewählt haben (EN, ES, FR, DE).",
-      "Nicht weiter? Klicken Sie auf \"❓ Hilfe\" und geben Sie Ihre Frage in eigenen Worten ein."
+      "Memoria verwendet die Sprache Ihres Profils (auf dem Computer auch die Umschaltung EN, ES, FR, DE in der oberen Leiste).",
+      "Nicht weiter? Klicken Sie auf \"❓ Hilfe\" und schreiben Sie Ihre Frage in eigenen Worten."
     ]
   },
   "today": {
-    "title": "Die Seite „Heute“ verstehen",
-    "summary": "Was die erste Seite zeigt: wichtige Zahlen, Handlungsbedarf, die nächste Sitzung und die nächsten 30 Tage.",
-    "keywords": "heute startseite übersicht uebersicht zusammenfassung dashboard handlungsbedarf warnung warnungen hinweise roter orange punkt nächste naechste sitzung fristen frist ausgaben letzte aktivität aktivitaet kennzahlen today home dashboard alerts",
+    "title": "Die Seite Heute verstehen",
+    "summary": "Was Ihnen die vier Kacheln, \"Handlungsbedarf\" und die nächste Sitzung sagen.",
+    "keywords": "heute start startseite übersicht uebersicht zusammenfassung kacheln kästen zahlen handlungsbedarf hinweise warnungen roter punkt nächste sitzung naechste meine aufgaben fristen ausgaben",
     "steps": [
-      "Klicken Sie auf \"🏠 Heute\".",
-      "Oben sehen Sie vier Kästen mit Zahlen: \"Offene Aufgaben\", \"Fristen in 30 Tagen\", \"Aktive Verträge\" und \"Ausgaben\" dieses Jahres. Klicken Sie auf einen Kasten, um den zugehörigen Reiter zu öffnen.",
-      "Darunter steht \"🔔 Handlungsbedarf\": eine Liste der Dinge, die zu erledigen sind, zum Beispiel eine überfällige Aufgabe oder ein Vertrag, dessen Kündigungsfrist bald abläuft. Ein roter Punkt bedeutet dringend oder überfällig, orange bedeutet bald fällig, grau ist ein Hinweis.",
-      "Klicken Sie auf eine Zeile in \"Handlungsbedarf\", um direkt zum Eintrag zu gelangen.",
+      "Klicken Sie auf \"Heute\".",
+      "Oben sehen Sie vier Kacheln: \"Meine Aufgaben\" (Aufgaben auf Ihren Namen; wenn Sie keine haben, alle offenen), \"Fristen\" (nächste 30 Tage), \"Aktive Verträge\" und \"Ausgaben\" dieses Jahres. Klicken Sie auf eine Kachel, um den zugehörigen Bildschirm zu öffnen.",
+      "Darunter steht \"🔔 Handlungsbedarf\": Dinge, die zu erledigen sind, zum Beispiel eine überfällige Aufgabe oder ein Vertrag mit naher Kündigungsfrist. Rot heißt dringend oder überfällig, orange bald fällig, grau Information.",
+      "Auf dem Handy werden nur die ersten drei Zeilen gezeigt; klicken Sie auf \"Alle … anzeigen\" für die ganze Liste. Klicken Sie auf eine Zeile, um direkt zum Eintrag zu gelangen.",
       "Die Karte \"🗓️ Nächste Sitzung\" zeigt die nächste geplante Sitzung und ob die Einladungsfrist eingehalten ist. Klicken Sie darauf, um die Sitzung zu öffnen.",
-      "Die Karte \"📅 Nächste 30 Tage\" listet die kommenden Fristen auf. \"Alle anzeigen →\" öffnet die Fristen.",
-      "\"💶 Ausgaben\" zeigt die Rechnungen dieses Jahres nach Kategorie, und \"🕒 Letzte Aktivität\" zeigt die neuesten Änderungen.",
-      "Ganz unten öffnen die Schaltflächen \"💬 Memoria fragen\" und \"📦 Übergabepaket erstellen\" diese Werkzeuge."
+      "Auf dem Computer sehen Sie außerdem \"📅 Nächste 30 Tage\", \"💶 Ausgaben\" (dieses Jahr nach Kategorie) und \"🕒 Letzte Aktivität\"."
     ],
     "tips": [
       "Memoria berichtet nur Fakten aus den Einträgen. Es sagt dem Vorstand nie, was er entscheiden soll."
+    ]
+  },
+  "add": {
+    "title": "Alles hinzufügen: Foto oder PDF, oder von Hand",
+    "summary": "Eine Schaltfläche für alles, was Sie erfassen: Memoria erkennt Rechnungen, Verträge und Protokolle und füllt das Formular aus.",
+    "keywords": "hinzufügen hinzufuegen neu erfassen eingeben foto bild kamera scannen pdf hochladen dokument erkennen rechnung vertrag protokoll angebot plus schaltfläche anlegen wo füge ich hinzu",
+    "steps": [
+      "Klicken Sie auf \"+ Hinzufügen\" (die orange Schaltfläche in der Mitte der Leiste).",
+      "Um ein Dokument zu erfassen, klicken Sie auf \"Kamera\" (auf dem Handy) für ein Foto oder auf \"Datei wählen\" für ein PDF oder Foto.",
+      "Warten Sie einige Sekunden, während Memoria das Dokument erkennt und liest.",
+      "Eine Rechnung oder ein Vertrag öffnet das Formular bereits ausgefüllt. Ein Protokoll öffnet den Protokoll-Import bei Sitzungen. Prüfen Sie jedes Feld, ergänzen Sie Fehlendes und klicken Sie auf \"Speichern\". Die Datei wird automatisch angehängt.",
+      "Ein Angebot gehört zu einer Ausschreibung: Memoria zeigt eine Schaltfläche zu \"Ausschreibungen & Angebote\", wo Sie \"Angebote hochladen\" nutzen.",
+      "Um selbst etwas einzugeben, klicken Sie unter \"Oder von Hand hinzufügen\" auf eine Kachel: Aufgabe, Entscheidung, Sitzung, Rechnung, Vertrag oder Lieferant. Das leere Formular öffnet sich sofort."
+    ],
+    "tips": [
+      "Nichts wird gespeichert, bevor Sie auf \"Speichern\" klicken. Memoria schlägt vor, der Vorstand bestätigt.",
+      "Erkennt Memoria das Dokument nicht, wählen Sie die passende Kachel von Hand; die Datei können Sie im Formular anhängen.",
+      "Dateien bis 10 MB (PDF, JPG, PNG oder WEBP)."
     ]
   },
   "demo": {
@@ -54,7 +70,7 @@
     "summary": "Geben Sie eine Frage ein. Memoria antwortet aus seinen Einträgen und der Satzung und kann Ihnen zeigen, wo Sie klicken müssen.",
     "keywords": "fragen frage stellen chat assistent ki suchen finden antwort wie wo was wer wann kosten verlauf warum erklären erklaeren hilfe hilf mir ask question chat assistant ai",
     "steps": [
-      "Klicken Sie auf den Reiter \"💬 Memoria fragen\" (oder auf die Schaltfläche \"💬 Memoria fragen\" auf der Seite Heute).",
+      "Klicken Sie auf \"Fragen\" (auf dem Handy in der Leiste unten).",
       "Vor Ihrer ersten Frage sehen Sie Beispielfragen. Klicken Sie auf eine, um sie auszuprobieren.",
       "Oder geben Sie unten im Feld Ihre eigene Frage in eigenen Worten ein. Zum Beispiel: \"Wo sehe ich alle Angebote für die Poolreinigung, und wie vergleiche ich sie?\"",
       "Klicken Sie auf \"Fragen\" (oder drücken Sie die Eingabetaste). Warten Sie einige Sekunden, während \"Memoria durchsucht die Einträge…\" angezeigt wird.",
@@ -73,7 +89,7 @@
     "summary": "Jeder Beschluss bekommt eine verantwortliche Person, ein Vorstandsmitglied, das ihn kontrolliert, und eine Frist.",
     "keywords": "aufgabe aufgaben neue anlegen erstellen hinzufügen hinzufuegen umsetzung nachverfolgung beschluss beschlüsse beschluesse verantwortlich frist fällig faellig fälligkeit zuweisen wer macht was todo task follow-up new",
     "steps": [
-      "Klicken Sie auf den Reiter \"✅ Umsetzung\".",
+      "Klicken Sie auf \"Aufgaben\".",
       "Klicken Sie auf \"+ Neue Aufgabe\" (rechts, über der Liste).",
       "Geben Sie den \"Titel\" ein, zum Beispiel \"3 Angebote für das Garagentor einholen\".",
       "Wählen Sie unter \"Beschluss / Entscheidung\" die Entscheidung, aus der diese Aufgabe stammt (falls vorhanden).",
@@ -83,23 +99,25 @@
       "Klicken Sie auf \"Speichern\". Die Aufgabe erscheint nun in der Liste, in den Fristen, auf der Seite Heute und in der wöchentlichen E-Mail."
     ],
     "tips": [
-      "Aufgaben werden auch automatisch angelegt, wenn Sie ein Protokoll importieren oder in einer Sitzung eine Entscheidung erfassen."
+      "Aufgaben werden auch automatisch angelegt, wenn Sie ein Protokoll importieren oder in einer Sitzung eine Entscheidung erfassen.",
+      "Schneller von überall: Klicken Sie auf \"+ Hinzufügen\" und dann auf die Kachel \"Aufgabe\"."
     ]
   },
   "task-progress": {
     "title": "Fortschritt einer Aufgabe erfassen, als blockiert oder erledigt markieren",
-    "summary": "Ändern Sie den Status einer Aufgabe und halten Sie kurz fest, was passiert ist.",
-    "keywords": "aufgabe aufgaben fortschritt stand status ändern aendern erledigt fertig abgeschlossen blockiert hängt haengt notiz verlauf in arbeit schließen schliessen task progress status done blocked",
+    "summary": "Sehen Sie Ihre eigenen Aufgaben, markieren Sie sie als erledigt und halten Sie kurz fest, was passiert ist.",
+    "keywords": "aufgabe aufgaben fortschritt stand status ändern aendern erledigt fertig abgeschlossen blockiert hängt haengt notiz verlauf in arbeit schließen schliessen meine aufgaben ganzer vorstand task progress status done blocked",
     "steps": [
-      "Klicken Sie auf den Reiter \"✅ Umsetzung\" und suchen Sie die Aufgabe (nutzen Sie \"Suchen…\", wenn die Liste lang ist).",
-      "Notiz hinzufügen: Klicken Sie bei der Aufgabe auf \"▸ Details anzeigen\", schreiben Sie in das Feld unter \"Verlauf\" (zum Beispiel \"3 Angebote angefragt, Antworten bis 15.10.\") und klicken Sie auf \"Notiz hinzufügen\".",
-      "Status ändern: Nutzen Sie das kleine Auswahlfeld rechts auf der Aufgabenkarte.",
-      "Wählen Sie \"In Arbeit\", wenn die Arbeit beginnt. Ein kleines Fenster fragt nach einer optionalen Notiz; klicken Sie auf OK.",
-      "Wählen Sie \"Blockiert\", wenn es nicht weitergeht. Sie müssen den Grund angeben; die Aufgabe erscheint dann unter \"Handlungsbedarf\".",
-      "Wählen Sie \"Erledigt\", wenn sie abgeschlossen ist. Memoria trägt das heutige Datum als \"Erledigt am\" ein und verschiebt die Aufgabe zu \"Erledigt\"."
+      "Klicken Sie auf \"Aufgaben\". Zuerst sehen Sie \"Meine\": Aufgaben, bei denen Ihr Name als Ausführende/r oder Kontrolle steht. \"Ganzer Vorstand\" zeigt alle offenen, \"Erledigt\" die abgeschlossenen.",
+      "Die Aufgaben sind gruppiert: \"Überfällig\", \"Nächste 7 Tage\", \"Später\" und \"Ohne Frist\".",
+      "Ist eine Aufgabe fertig, klicken Sie auf ihrer Karte auf \"✓ Erledigt\". Ein kleines Fenster fragt nach einer optionalen Notiz; klicken Sie auf OK. Memoria trägt das heutige Datum als \"Erledigt am\" ein.",
+      "Für eine Notiz klicken Sie auf \"Notiz hinzufügen\", schreiben in das Feld unter \"Verlauf\" (zum Beispiel \"3 Angebote angefragt, Antworten bis 15.10.\") und klicken daneben auf \"Notiz hinzufügen\".",
+      "Für \"In Arbeit\" oder \"Blockiert\" nutzen Sie das Statusfeld (auf dem Handy zuerst \"▸ Details anzeigen\"). Bei \"Blockiert\" müssen Sie den Grund angeben; die Aufgabe erscheint dann unter \"Handlungsbedarf\".",
+      "Nutzen Sie \"Suchen…\", wenn die Liste lang ist."
     ],
     "tips": [
-      "Die vier Kästen oben (\"Offen\", \"Überfällig\", \"Blockiert\", \"Erledigt\") sind Filter: Klicken Sie auf einen, um nur diese Aufgaben zu sehen. Klicken Sie auf \"Alle\", um alles zu sehen."
+      "Memoria erkennt \"Ihre\" Aufgaben an Ihrem vollen Namen in \"Name / Firma\" oder \"Kontrolle durch\" oder an Ihrer Funktion (Präsident/in, Vizepräsident/in). Schreiben Sie volle Namen, damit jede/r die eigenen sieht.",
+      "Auf dem Computer dienen die vier Kästen \"Offen\", \"Überfällig\", \"Blockiert\", \"Erledigt\" auch als Filter."
     ]
   },
   "obligation-new": {
@@ -107,7 +125,7 @@
     "summary": "Memoria erinnert den Vorstand an Prüfungen, Versicherungsverlängerungen und andere wiederkehrende Pflichten.",
     "keywords": "fristen frist kalender wiederkehrend pflicht pflichten prüfung pruefung inspektion versicherung verlängerung verlaengerung aufzug lift feuerlöscher feuerloescher pool zertifikat gesetzliche erinnerung jährlich jaehrlich monatlich calendar deadline obligation inspection insurance",
     "steps": [
-      "Klicken Sie auf den Reiter \"📅 Fristen\".",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Fristen\".",
       "Klicken Sie auf \"+ Neue Pflicht\" (rechts).",
       "Geben Sie den \"Titel\" ein, zum Beispiel \"Aufzugsprüfung\".",
       "Wählen Sie die \"Kategorie\" (zum Beispiel \"Technische Prüfung\" oder \"Versicherung\").",
@@ -125,7 +143,7 @@
     "summary": "Erfassen Sie, dass sie erledigt wurde, mit Nachweis; Memoria verschiebt das nächste Datum.",
     "keywords": "fristen pflicht pflichten erledigt abgeschlossen prüfung pruefung bestanden zertifikat nachweis mängel maengel festgestellt nächstes naechstes datum als erledigt markieren obligation done inspection certificate",
     "steps": [
-      "Klicken Sie auf den Reiter \"📅 Fristen\" und dann auf den Umschalter \"Wiederkehrende Pflichten\".",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Fristen\" und dann auf den Umschalter \"Wiederkehrende Pflichten\".",
       "Suchen Sie die Pflicht und klicken Sie auf \"✓ Als erledigt markieren\".",
       "Prüfen Sie das Datum unter \"Erledigt am\".",
       "Geben Sie unter \"Nachweis (Zertifikat, Protokoll-Nr.)\" die Zertifikats- oder Protokollnummer ein.",
@@ -142,7 +160,7 @@
     "summary": "Legen Sie die Sitzung an, lassen Sie Memoria Tagesordnungspunkte aus offenen Themen vorschlagen und prüfen Sie die gesetzlichen Fristen.",
     "keywords": "sitzung sitzungen planen neue vorstandssitzung junta eigentümerversammlung eigentuemerversammlung versammlung tagesordnung einladung einberufung vorschlagen termin meeting agenda invitation",
     "steps": [
-      "Klicken Sie auf den Reiter \"🗓️ Sitzungen\".",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Sitzungen\".",
       "Klicken Sie auf \"+ Neue Sitzung\".",
       "Geben Sie den \"Titel\" ein, wählen Sie die \"Art\" (Vorstandssitzung oder Eigentümerversammlung), das \"Datum\" und bei Bedarf \"Uhrzeit\" und \"Ort / Link\".",
       "Klicken Sie auf \"Speichern\". Die Tagesordnung der neuen Sitzung öffnet sich.",
@@ -153,7 +171,8 @@
     ],
     "tips": [
       "Wenn die Einladung versendet wurde, klicken Sie auf \"Bearbeiten\" und füllen Sie \"Einladung versendet am\" aus; die Prüfung wird grün.",
-      "Vorstandssitzungen erfordern 8 Tage Vorlauf, Eigentümerversammlungen 15 Tage (Satzung)."
+      "Vorstandssitzungen erfordern 8 Tage Vorlauf, Eigentümerversammlungen 15 Tage (Satzung).",
+      "Schneller von überall: Klicken Sie auf \"+ Hinzufügen\" und dann auf die Kachel \"Sitzung\"."
     ]
   },
   "meeting-print": {
@@ -161,7 +180,7 @@
     "summary": "Memoria erstellt eine druckbare Einladung und ein Protokoll; Sie können sie auch als PDF speichern.",
     "keywords": "drucken ausdrucken einladung einberufung protokoll acta pdf speichern sitzung papier versenden eigentümer eigentuemer print invitation minutes",
     "steps": [
-      "Klicken Sie auf den Reiter \"🗓️ Sitzungen\".",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Sitzungen\".",
       "Klicken Sie bei der Sitzung auf \"▸ Tagesordnung\".",
       "Klicken Sie auf \"🖨 Einladung drucken\". Das Druckfenster Ihres Browsers öffnet sich.",
       "Wählen Sie einen Drucker oder als Ziel \"Als PDF speichern\", um eine Datei zu erhalten.",
@@ -176,12 +195,12 @@
     "summary": "Schreiben Sie das Ergebnis jedes Tagesordnungspunkts auf und machen Sie aus Entscheidungen Einträge und Umsetzungsaufgaben.",
     "keywords": "sitzung ergebnis ergebnisse abgehalten nach der sitzung entscheidung erfassen beschluss beschlüsse beschluesse protokoll tagesordnungspunkt abstimmung umsetzung aufgabe meeting outcome decision",
     "steps": [
-      "Klicken Sie auf den Reiter \"🗓️ Sitzungen\", suchen Sie die Sitzung und klicken Sie auf \"Bearbeiten\".",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Sitzungen\", suchen Sie die Sitzung und klicken Sie auf \"Bearbeiten\".",
       "Setzen Sie den \"Status\" auf \"Abgehalten\", füllen Sie \"Anwesend\" und \"Beschlussfähig\" aus und klicken Sie dann auf \"Speichern\".",
       "Klicken Sie auf \"▸ Tagesordnung\". Jeder Punkt hat jetzt ein Feld \"Ergebnis\".",
       "Schreiben Sie, was beschlossen wurde, und klicken Sie auf \"Ergebnis speichern\".",
       "Bei einer Entscheidung klicken Sie auf \"⚖️ Als Entscheidung erfassen\". Sie wird unter \"⚖️ Entscheidungen\" gespeichert.",
-      "Memoria fragt, ob eine Umsetzungsaufgabe angelegt werden soll. Klicken Sie auf OK; die Aufgabe erscheint unter \"✅ Umsetzung\"."
+      "Memoria fragt, ob eine Umsetzungsaufgabe angelegt werden soll. Klicken Sie auf OK; die Aufgabe erscheint unter \"Aufgaben\"."
     ],
     "tips": [
       "Schneller: Ist das Protokoll bereits geschrieben, nutzen Sie stattdessen \"📄 Protokoll importieren (KI)\" (siehe die Anleitung \"Sitzungsprotokoll importieren\")."
@@ -192,7 +211,7 @@
     "summary": "Laden Sie das genehmigte Protokoll hoch; die KI schlägt Tagesordnungspunkte, Entscheidungen und Aufgaben mit Fristen vor; Sie prüfen und speichern.",
     "keywords": "protokoll protokolle acta importieren hochladen pdf word dokument mitschrift teams ki lesen sitzung entscheidungen beschlüsse beschluesse aufgaben fristen automatisch minutes import upload ai",
     "steps": [
-      "Klicken Sie auf den Reiter \"🗓️ Sitzungen\".",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Sitzungen\".",
       "Klicken Sie auf \"📄 Protokoll importieren (KI)\" (oben oder in der Tagesordnung einer Sitzung).",
       "Klicken Sie auf \"📎 Datei wählen (PDF, Word oder Foto)\" und wählen Sie das genehmigte Protokoll. Sie können den Text auch einfügen und auf \"🤖 Eingefügten Text lesen\" klicken.",
       "Warten Sie bis zu einer Minute, während \"Die KI liest das Protokoll…\" angezeigt wird.",
@@ -204,7 +223,8 @@
     ],
     "tips": [
       "Nichts wird gespeichert, bevor Sie auf Speichern klicken. Die KI übernimmt nur, was im Protokoll steht; sie ergänzt oder bewertet nichts.",
-      "Haken Sie \"Als DEMO markieren (Beispieldaten)\" an, wenn Sie es nur ausprobieren möchten."
+      "Haken Sie \"Als DEMO markieren (Beispieldaten)\" an, wenn Sie es nur ausprobieren möchten.",
+      "Schneller: Klicken Sie auf \"+ Hinzufügen\" und dann auf \"Kamera\" oder \"Datei wählen\". Memoria erkennt das Dokument und öffnet dieses Formular bereits ausgefüllt."
     ]
   },
   "decision-new": {
@@ -212,7 +232,7 @@
     "summary": "Das Entscheidungsprotokoll: was entschieden wurde, von wem, warum, welche Alternativen geprüft wurden und wie abgestimmt wurde.",
     "keywords": "entscheidung entscheidungen beschluss beschlüsse beschluesse erfassen vereinbarung acuerdo abstimmung stimmen genehmigt vorstand beschlossen warum begründung begruendung alternativen register neue decision resolution vote",
     "steps": [
-      "Klicken Sie auf den Reiter \"⚖️ Entscheidungen\".",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Entscheidungen\".",
       "Klicken Sie auf \"+ Neue Entscheidung\".",
       "Geben Sie den \"Titel\" ein und prüfen Sie das \"Datum der Entscheidung\".",
       "Wählen Sie \"Entschieden von\" (zum Beispiel \"Vorstand\" oder \"Eigentümerversammlung\").",
@@ -223,7 +243,8 @@
     ],
     "tips": [
       "Entscheidungen entstehen auch aus einer Sitzung (\"⚖️ Als Entscheidung erfassen\") und aus importierten Protokollen.",
-      "Nutzen Sie oben \"Suchen…\", um alte Entscheidungen über ein beliebiges Wort zu finden."
+      "Nutzen Sie oben \"Suchen…\", um alte Entscheidungen über ein beliebiges Wort zu finden.",
+      "Schneller von überall: Klicken Sie auf \"+ Hinzufügen\" und dann auf die Kachel \"Entscheidung\"."
     ]
   },
   "decision-link": {
@@ -233,7 +254,7 @@
     "steps": [
       "Ausschreibung: Öffnen Sie \"🧾 Ausschreibungen\", klicken Sie bei der Ausschreibung auf \"Bearbeiten\", wählen Sie die Entscheidung unter \"Genehmigt durch Entscheidung\" und klicken Sie auf \"Speichern\".",
       "Vertrag: Öffnen Sie \"📑 Verträge\", klicken Sie auf \"Bearbeiten\", wählen Sie die Entscheidung unter \"Genehmigt durch Entscheidung\" und klicken Sie auf \"Speichern\".",
-      "Aufgabe: Wählen Sie unter \"✅ Umsetzung\" beim Anlegen oder Bearbeiten einer Aufgabe die Entscheidung unter \"Beschluss / Entscheidung\".",
+      "Aufgabe: Wählen Sie unter \"Aufgaben\" beim Anlegen oder Bearbeiten einer Aufgabe die Entscheidung unter \"Beschluss / Entscheidung\".",
       "Auf der Karte der Entscheidung sehen Sie dann \"✅ Umsetzungsaufgaben\" und wie viele davon erledigt sind.",
       "Klicken Sie später bei der Entscheidung auf \"Bearbeiten\" und füllen Sie \"Rückblick: Wie hat es sich bewährt?\" und \"Überprüft am\" aus.",
       "Wurde die Entscheidung ersetzt, ändern Sie den \"Status\" (zum Beispiel \"Ersetzt\") und erklären Sie es unter \"Statusnotiz\"."
@@ -245,7 +266,7 @@
     "summary": "Wer welche Funktion innehat und seit wann; geben Sie einem neuen Vorstandsmitglied Zugang zu Memoria.",
     "keywords": "vorstandsmitglied vorstand mandat mandate funktion amt präsident praesident vizepräsident vizepraesident neues mitglied zugang geben benutzer hinzufügen hinzufuegen gewählt gewaehlt amtszeit board member mandate access",
     "steps": [
-      "Klicken Sie auf den Reiter \"👥 Vorstand & Mandate\".",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Vorstand & Mandate\".",
       "Klicken Sie auf \"+ Neues Mandat\".",
       "Wählen Sie das \"Mi-Hacienda-Konto\" der Person (der Name wird übernommen) oder geben Sie den Namen unter \"Name\" ein.",
       "Wählen Sie die \"Funktion\" (zum Beispiel \"Präsident\").",
@@ -263,7 +284,7 @@
     "keywords": "mandat ende beenden zugang entziehen entfernen ausscheiden rücktritt ruecktritt übergabe uebergabe neuer vorstand ausscheidend ehemaliges mitglied sperren mandate end remove access revoke",
     "steps": [
       "Geben Sie zuerst den neuen Vorstandsmitgliedern Zugang (siehe \"Mandat eines Vorstandsmitglieds erfassen und Zugang geben\").",
-      "Klicken Sie auf den Reiter \"👥 Vorstand & Mandate\".",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Vorstand & Mandate\".",
       "Klicken Sie auf der Karte des ausscheidenden Mitglieds auf \"Bearbeiten\", füllen Sie \"Tatsächliches Ende (Rücktritt, Abberufung)\" aus, falls das Mandat vorzeitig endete, und klicken Sie auf \"Speichern\".",
       "Die Karte wechselt zu \"Frühere Mandate\" und eine rote Schaltfläche \"Vorstandszugang entziehen\" erscheint.",
       "Klicken Sie auf \"Vorstandszugang entziehen\" und bestätigen Sie. Die Person bleibt Eigentümer in Mi Hacienda, sieht Memoria aber nicht mehr."
@@ -278,7 +299,7 @@
     "summary": "Wöchentliche Übersicht, Fristerinnerungen und der Monatsbericht per E-Mail.",
     "keywords": "email e-mail mail erinnerung erinnerungen benachrichtigung benachrichtigungen wöchentlich woechentlich übersicht uebersicht monatsbericht bericht ausschalten abbestellen beispiel probe keine emails email reminders notifications weekly monthly",
     "steps": [
-      "Klicken Sie auf den Reiter \"👥 Vorstand & Mandate\" und scrollen Sie ganz nach unten zu \"✉️ Erinnerungen per E-Mail\".",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Vorstand & Mandate\" und scrollen Sie ganz nach unten zu \"✉️ Erinnerungen per E-Mail\".",
       "Setzen oder entfernen Sie den Haken bei \"Memoria-Erinnerungen per E-Mail an mich senden\". Die Änderung wird sofort gespeichert.",
       "Um zu sehen, wie die E-Mails aussehen, klicken Sie auf \"Mir jetzt eine Probe-Übersicht senden\" oder \"Mir jetzt den Monatsbericht senden\".",
       "Sehen Sie in Ihrem Posteingang nach der Nachricht."
@@ -293,7 +314,7 @@
     "summary": "Verfolgen Sie Schäden und Streitfälle: Beträge, Status und den nächsten Schritt mit Frist.",
     "keywords": "schaden schäden schaeden versicherung versicherungsschaden streitfall streit beschwerde reklamation gewährleistung gewaehrleistung garantie rechtlich anwalt fall wasserschaden leck lieferant konflikt geld zurück zurueck nächster naechster schritt claim insurance dispute case",
     "steps": [
-      "Klicken Sie auf den Reiter \"🛡️ Schäden & Streitfälle\".",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Schäden & Streitfälle\".",
       "Klicken Sie auf \"+ Neuer Fall\".",
       "Wählen Sie die \"Art\" (zum Beispiel \"Versicherungsschaden\") und geben Sie den \"Titel\" ein.",
       "Geben Sie unter \"Gegenseite\" den Versicherer oder die Firma ein. Geben Sie nie den Namen eines Eigentümers ein.",
@@ -310,7 +331,7 @@
     "summary": "Erfassen Sie eine Firma, mit der die Gemeinschaft arbeitet, einschließlich der Prüfung auf Interessenkonflikte.",
     "keywords": "lieferant lieferanten neu anlegen hinzufügen hinzufuegen firma unternehmen dienstleister handwerker anbieter interessenkonflikt prüfung pruefung steuernummer nif cif kontakt supplier new company conflict of interest",
     "steps": [
-      "Klicken Sie auf den Reiter \"🏢 Lieferanten\".",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Lieferanten\".",
       "Klicken Sie auf \"+ Neuer Lieferant\".",
       "Geben Sie den \"Firmenname\" ein und wählen Sie die \"Kategorie\" (zum Beispiel \"Pools\").",
       "Füllen Sie \"Steuernummer (NIF/CIF)\", \"Ansprechpartner\", \"Telefon\" und \"E-Mail\" aus.",
@@ -319,7 +340,8 @@
     ],
     "tips": [
       "Lieferanten werden auch automatisch angelegt, wenn die KI ein Angebot, einen Vertrag oder eine Rechnung liest.",
-      "Ein aktiver Lieferant ohne diese Prüfung erscheint unter \"Handlungsbedarf\"."
+      "Ein aktiver Lieferant ohne diese Prüfung erscheint unter \"Handlungsbedarf\".",
+      "Schneller von überall: Klicken Sie auf \"+ Hinzufügen\" und dann auf die Kachel \"Lieferant\"."
     ]
   },
   "supplier-find": {
@@ -327,7 +349,7 @@
     "summary": "Durchsuchen und filtern Sie die Lieferantenliste und sehen Sie Bewertungen und Entscheidungen.",
     "keywords": "finden suchen lieferant lieferanten liste pool poolfirmen poolfirma gartenpflege garten gärtner gaertner elektriker klempner installateur filter kategorie kontakt telefon wer ist unser find search supplier list",
     "steps": [
-      "Klicken Sie auf den Reiter \"🏢 Lieferanten\".",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Lieferanten\".",
       "Geben Sie einen Namen oder ein Wort in \"Suchen…\" ein oder wählen Sie eine Kategorie unter \"Kategorie: Alle\" (zum Beispiel \"Pools\").",
       "Wählen Sie unter \"Status: Alle\" den Eintrag \"Aktiv\", um nur aktive Lieferanten zu sehen.",
       "Klicken Sie bei einem Lieferanten auf \"▸ Details anzeigen\", um Steuernummer, Notizen, Bewertungen und \"Zugehörige Entscheidungen\" zu sehen."
@@ -341,7 +363,7 @@
     "summary": "Vergeben Sie Sterne und einen Kommentar, damit künftige Vorstände wissen, wie ein Lieferant gearbeitet hat.",
     "keywords": "bewerten bewertung bewertungen sterne beurteilen lieferant leistung qualität qualitaet kommentar note rate rating stars review",
     "steps": [
-      "Klicken Sie auf den Reiter \"🏢 Lieferanten\" und suchen Sie den Lieferanten.",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Lieferanten\" und suchen Sie den Lieferanten.",
       "Klicken Sie auf \"▸ Details anzeigen\".",
       "Klicken Sie unter \"Bewertungen\" auf \"+ Bewertung hinzufügen\".",
       "Wählen Sie die Sterne unter \"Bewertung\", schreiben Sie einen \"Kommentar\" und prüfen Sie das \"Datum\".",
@@ -354,7 +376,7 @@
     "summary": "Ein Eintrag pro Auftrag: mehrere Angebote sammeln, vergleichen und die Wahl festhalten.",
     "keywords": "ausschreibung ausschreibungen neu auftrag angebote angebot einholen anfragen preise vergleichen licitacion concurso starten budget pool poolreinigung reinigung wartung instandhaltung tender quotes bids new",
     "steps": [
-      "Klicken Sie auf den Reiter \"🧾 Ausschreibungen\".",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Ausschreibungen\".",
       "Klicken Sie auf \"+ Neue Ausschreibung\".",
       "Geben Sie den \"Titel\" ein, zum Beispiel \"Poolwartung 2027\", und eine \"Beschreibung\" des Auftrags.",
       "Geben Sie bei Bedarf \"Kategorie\" und \"Genehmigtes Budget\" ein.",
@@ -370,7 +392,7 @@
     "summary": "Laden Sie bis zu 5 Angebots-PDFs oder Fotos hoch; die KI liest Lieferant, Preis, MwSt. und Bedingungen; Sie prüfen und speichern.",
     "keywords": "angebot angebote hinzufügen hinzufuegen hochladen pdf foto kostenvoranschlag presupuesto ki lesen scannen lieferant preis mwst mehrwertsteuer bedingungen neu add quote upload ai",
     "steps": [
-      "Klicken Sie auf den Reiter \"🧾 Ausschreibungen\" und suchen Sie die Ausschreibung.",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Ausschreibungen\" und suchen Sie die Ausschreibung.",
       "Klicken Sie auf \"▸ Details anzeigen\".",
       "Klicken Sie auf \"🤖 Angebote hochladen (KI liest sie)\" und wählen Sie bis zu 5 Dateien (PDF oder Foto).",
       "Warten Sie 10–20 Sekunden, während die KI sie liest.",
@@ -388,7 +410,7 @@
     "summary": "Wo die Angebote sind, wie Sie sie nebeneinander sehen und die Original-PDFs öffnen.",
     "keywords": "finden sehen alle angebote angebot preise pool poolreinigung reinigung poolwartung wartung wo sind die angebote liste ausschreibung vergleichen ofertas presupuestos piscina limpieza find quotes pool cleaning",
     "steps": [
-      "Klicken Sie auf den Reiter \"🧾 Ausschreibungen\".",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Ausschreibungen\".",
       "Geben Sie in \"Suchen…\" ein Wort aus dem Auftrag ein, zum Beispiel \"Pool\".",
       "Klicken Sie bei der Ausschreibung auf \"▸ Details anzeigen\". Die Tabelle \"Angebote\" listet jedes Angebot auf, das günstigste zuerst, mit den Markierungen \"günstigstes\" und \"über Budget\".",
       "Klicken Sie neben einem Angebot auf \"📄 PDF\", um das Originaldokument zu öffnen.",
@@ -405,7 +427,7 @@
     "summary": "Bei zwei oder mehr Angeboten vergleicht die KI Preise pro Jahr, Risiken, fehlende Angaben und das Verfahren. Sie wählt nie aus.",
     "keywords": "analyse analysieren vergleich vergleichen angebote angebot welches ist günstiger guenstiger bestes ki bewerten risiken fragen an lieferanten preis pro jahr analysis compare quotes ai",
     "steps": [
-      "Klicken Sie auf den Reiter \"🧾 Ausschreibungen\", suchen Sie die Ausschreibung und klicken Sie auf \"▸ Details anzeigen\".",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Ausschreibungen\", suchen Sie die Ausschreibung und klicken Sie auf \"▸ Details anzeigen\".",
       "Prüfen Sie die Tabelle \"Angebote\". Eine Warnung erscheint, wenn einige Preise die MwSt. enthalten und andere nicht.",
       "Klicken Sie im Kasten \"🔎 Angebotsanalyse (KI)\" auf \"Angebote analysieren (KI)\".",
       "Warten Sie 20–40 Sekunden.",
@@ -423,7 +445,7 @@
     "keywords": "auswählen auswaehlen wählen waehlen gewinner lieferant vergabe zuschlag entschieden begründung begruendung warum gewählt gewaehlt ausschreibung abschließen abschliessen auswahl choose winner select award reason",
     "steps": [
       "Erfassen Sie zuerst die Entscheidung des Vorstands unter \"⚖️ Entscheidungen\".",
-      "Klicken Sie auf den Reiter \"🧾 Ausschreibungen\", suchen Sie die Ausschreibung und klicken Sie auf \"▸ Details anzeigen\".",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Ausschreibungen\", suchen Sie die Ausschreibung und klicken Sie auf \"▸ Details anzeigen\".",
       "Klicken Sie in der Tabelle \"Angebote\" beim gewählten Angebot auf \"Auswählen\".",
       "Ein Fenster fragt \"Warum wird dieser Lieferant gewählt?\". Geben Sie die Begründung ein und klicken Sie auf OK.",
       "Die Ausschreibung erhält den Status \"Entschieden\".",
@@ -439,7 +461,7 @@
     "summary": "Erfassen Sie einen Vertrag mit Daten, automatischer Verlängerung und Kündigungsfrist; Memoria erinnert Sie vor Ablauf der Kündigungsfrist.",
     "keywords": "vertrag verträge vertraege neu anlegen hinzufügen hinzufuegen hochladen pdf vereinbarung dienstleistungsvertrag verlängerung verlaengerung automatisch kündigungsfrist kuendigungsfrist enddatum lieferant ki lesen contract new upload renewal notice period",
     "steps": [
-      "Klicken Sie auf den Reiter \"📑 Verträge\".",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Verträge\".",
       "Mit PDF: Klicken Sie auf \"🤖 Vertrag hochladen (KI liest ihn)\" und wählen Sie die Datei. Warten Sie bis zu einer Minute; das Formular öffnet sich bereits ausgefüllt.",
       "Ohne PDF: Klicken Sie auf \"+ Neuer Vertrag\".",
       "Prüfen oder füllen Sie \"Lieferant\", \"Gegenstand\", \"Beginn\" und \"Ende\" aus.",
@@ -448,7 +470,8 @@
       "Klicken Sie auf \"Speichern\". Hat die KI eine Datei gelesen, wird die Datei an den Vertrag angehängt."
     ],
     "tips": [
-      "Ist der Lieferant noch nicht in Memoria, klicken Sie im grünen Kasten auf \"+ Lieferant anlegen\"."
+      "Ist der Lieferant noch nicht in Memoria, klicken Sie im grünen Kasten auf \"+ Lieferant anlegen\".",
+      "Schneller: Klicken Sie auf \"+ Hinzufügen\" und dann auf \"Kamera\" oder \"Datei wählen\". Memoria erkennt das Dokument und öffnet dieses Formular bereits ausgefüllt."
     ]
   },
   "contract-notice": {
@@ -456,7 +479,7 @@
     "summary": "Memoria berechnet den letzten Tag, an dem ein sich automatisch verlängernder Vertrag gekündigt werden kann, und erinnert Sie daran.",
     "keywords": "kündigen kuendigen kündigung kuendigung vertrag beenden verlängerung verlaengerung frist kündigungsfrist kuendigungsfrist letzter tag ablauf läuft aus laeuft aus automatisch verlängern notice cancel terminate contract renewal",
     "steps": [
-      "Klicken Sie auf den Reiter \"📑 Verträge\".",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Verträge\".",
       "Verträge, die sich von selbst verlängern, zeigen \"↻ Verlängert sich automatisch\".",
       "Sind es bis zur Frist weniger als 60 Tage, zeigt die Karte in Rot \"Kündigen bis\" mit dem Datum.",
       "Dieselben Daten erscheinen unter \"📅 Fristen\" (\"Letzter Kündigungstag\") und unter \"Handlungsbedarf\" auf der Seite Heute.",
@@ -471,7 +494,7 @@
     "summary": "Laden Sie die Excel-, CSV- oder PDF-Liste des Verwalters hoch; Memoria ordnet Lieferanten und Kategorien zu; Sie prüfen und importieren.",
     "keywords": "import importieren rechnungen rechnung verwalter export excel csv xlsx pdf liste monatlich hochladen facturas laden ausgaben buchhaltung import invoices administrator",
     "steps": [
-      "Klicken Sie auf den Reiter \"💶 Rechnungen\".",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Rechnungen\".",
       "Klicken Sie auf \"📥 Vom Verwalter importieren\".",
       "Klicken Sie auf \"Datei wählen\" und wählen Sie die Datei des Verwalters (Excel, CSV, PDF oder Foto). Sie können die Tabelle auch einfügen und auf \"Eingefügten Text lesen\" klicken.",
       "Bei Excel oder CSV: Prüfen Sie, welche Spalte Datum, Lieferant, Rechnungsnummer und Gesamtbetrag ist, sehen Sie sich die \"Vorschau\" an und klicken Sie auf \"Weiter\".",
@@ -489,21 +512,23 @@
     "summary": "Die KI liest eine einzelne Rechnung und füllt das Formular aus; Sie prüfen und speichern.",
     "keywords": "rechnung rechnungen neu hinzufügen hinzufuegen einzelne foto pdf scan beleg quittung factura ki lesen manuell invoice new photo pdf",
     "steps": [
-      "Klicken Sie auf den Reiter \"💶 Rechnungen\".",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Rechnungen\".",
       "Klicken Sie auf \"🤖 Rechnung aus Foto oder PDF\" und wählen Sie die Datei.",
       "Warten Sie bis zu einer Minute; das Formular \"Neue Rechnung\" öffnet sich bereits ausgefüllt.",
       "Prüfen Sie jedes Feld: Lieferant, \"Rechnungsnr.\", \"Rechnungsdatum\", Beträge, \"Kategorie\" und \"Bezahlt aus\".",
       "Klicken Sie auf \"Speichern\". Die Datei wird an die Rechnung angehängt.",
       "Ohne Datei: Klicken Sie auf \"+ Neue Rechnung\" und geben Sie die Werte ein; nur \"Gesamt\" ist Pflicht."
     ],
-    "tips": []
+    "tips": [
+      "Schneller: Klicken Sie auf \"+ Hinzufügen\" und dann auf \"Kamera\" oder \"Datei wählen\". Memoria erkennt das Dokument und öffnet dieses Formular bereits ausgefüllt."
+    ]
   },
   "invoice-urgent": {
     "title": "Dringende außerplanmäßige Ausgabe und ihre Ratifizierung",
     "summary": "Markieren Sie eine dringende Ausgabe, die Präsident und Verwalter genehmigt haben, und erfassen Sie, wann der Vorstand sie ratifiziert hat.",
     "keywords": "dringend dringende notfall reparatur außerplanmäßig ausserplanmaessig nicht budgetiert ausgabe ratifizieren ratifizierung genehmigen nachträglich nachtraeglich artikel 30 präsident praesident verwalter urgent emergency unbudgeted ratify",
     "steps": [
-      "Klicken Sie auf den Reiter \"💶 Rechnungen\" und suchen Sie die Rechnung.",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Rechnungen\" und suchen Sie die Rechnung.",
       "Klicken Sie auf \"Bearbeiten\" und haken Sie \"Dringende außerplanmäßige Ausgabe\" an.",
       "Erklären Sie es unter \"Grund der Dringlichkeit\" und klicken Sie auf \"Speichern\". Die Rechnung zeigt \"Dringend · Noch nicht ratifiziert\" und wird für die Tagesordnung der nächsten Sitzung vorgeschlagen.",
       "Nachdem der Vorstand sie ratifiziert hat (erfassen Sie die Entscheidung), klicken Sie bei der Rechnung erneut auf \"Bearbeiten\".",
@@ -518,7 +543,7 @@
     "summary": "Filtern Sie Rechnungen nach Jahr, Kategorie, Lieferant oder Zahlungsstatus; die Summe der Liste wird angezeigt.",
     "keywords": "rechnungen rechnung finden suchen filtern jahr kategorie lieferant bezahlt unbezahlt offen summe gesamt wie viel haben wir ausgegeben kosten ausgaben find invoices total spending",
     "steps": [
-      "Klicken Sie auf den Reiter \"💶 Rechnungen\".",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Rechnungen\".",
       "Geben Sie einen Lieferanten, eine Nummer oder ein Wort in \"Suchen…\" ein.",
       "Nutzen Sie \"Jahr: Alle\", \"Kategorie: Alle\", \"Zahlungsstatus: Alle\" und \"Bezahlt aus: Alle\", um die Liste einzugrenzen.",
       "Über der Liste zeigt \"Summe der angezeigten Rechnungen\" die Summe.",
@@ -551,7 +576,7 @@
     "summary": "Geben Sie das genehmigte Budget und seine Positionen ein; Memoria vergleicht sie mit den Rechnungen.",
     "keywords": "budget haushalt haushaltsplan jährlich jaehrlich genehmigt presupuesto kategorie positionen geplant ist überschritten ueberschritten ausgaben prognose hochrechnung budget annual category over budget",
     "steps": [
-      "Klicken Sie auf den Reiter \"💰 Budget & Rücklage\" und wählen Sie das \"Jahr\".",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Budget & Rücklage\" und wählen Sie das \"Jahr\".",
       "Klicken Sie auf \"+ Budget erfassen\".",
       "Füllen Sie \"Bezeichnung\", \"Genehmigter Gesamtbetrag (EUR)\", \"Genehmigt am\" und \"Genehmigt durch Entscheidung\" aus und klicken Sie dann auf \"Speichern\".",
       "Für jede Kategorie: Wählen Sie sie unter \"Kategorie hinzufügen…\", geben Sie den Betrag ein und klicken Sie auf \"+ Hinzufügen\".",
@@ -567,7 +592,7 @@
     "summary": "Erfassen Sie den Anfangsbestand und die Bewegungen; Memoria vergleicht den Stand mit dem gesetzlichen Minimum.",
     "keywords": "rücklage ruecklage reservefonds rücklagenfonds fondo de reserva stand saldo minimum gesetzlich 10 prozent zuführung zufuehrung entnahme anfangsbestand zinsen reserve fund balance",
     "steps": [
-      "Klicken Sie auf den Reiter \"💰 Budget & Rücklage\" und scrollen Sie zu \"🏦 Rücklage\".",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Budget & Rücklage\" und scrollen Sie zu \"🏦 Rücklage\".",
       "Klicken Sie auf \"+ Bewegung hinzufügen\".",
       "Für den Anfang wählen Sie \"Art\" = \"Anfangsbestand\", das \"Datum\" und den \"Betrag (EUR)\", den der Verwalter angegeben hat. Klicken Sie auf \"Speichern\".",
       "Fügen Sie später Bewegungen vom Typ \"Zuführung\", \"Zinsen\" oder \"Entnahme\" hinzu, zu denen es keine Rechnung gibt.",
@@ -581,7 +606,7 @@
     "summary": "Mit einem Klick: was seit der letzten Sitzung passiert ist – Beschlüsse, Aufgaben, Rechnungen und Zahlungen, Budget, neue Lieferanten, Ausschreibungen, Verträge, Schadensfälle und was ansteht.",
     "keywords": "bericht sitzung vorstand vorbereitung zusammenfassung letzter monat seit der letzten sitzung monatlich was ist passiert tagesordnung unterlagen bezahlte rechnungen budget neue lieferanten beschluesse drucken pdf e-mail",
     "steps": [
-      "Klicken Sie auf den Reiter \"🗒️ Sitzungsbericht\" (Gruppe \"Berichte\").",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Sitzungsbericht\".",
       "Memoria wählt den Zeitraum seit der letzten Vorstandssitzung. Sie können auch \"Letzter Monat\" oder \"Letzte 30 Tage\" anklicken oder \"Von\" und \"Bis\" eingeben.",
       "Lesen Sie den Bericht: oben die Kennzahlen, dann 1. Beschlüsse, 2. Umsetzung der Aufgaben, 3. Rechnungen und Zahlungen, 4. Budget und Rücklage, 5. Neue Lieferanten, 6. Ausschreibungen und Angebote, 7. Verträge, 8. Schadensfälle und Streitigkeiten, 9. Sitzungen und was ansteht.",
       "Klicken Sie auf \"🖨 Drucken / PDF\", um ihn zu drucken oder als PDF für die Sitzung zu speichern.",
@@ -599,7 +624,7 @@
     "summary": "Welche Firmen für uns gearbeitet haben, ihre Verträge, ob Angebote verglichen wurden, warum jede gewählt wurde und was fehlt.",
     "keywords": "übersicht uebersicht bericht kategorie zeitraum gartenpflege garten pools pool verlauf geschichte firmen verträge vertraege angebote verglichen warum gewählt gewaehlt fehlende angaben drucken csv overview report category",
     "steps": [
-      "Klicken Sie auf den Reiter \"📊 Übersicht\".",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Übersicht\".",
       "Wählen Sie die \"Kategorie\" (zum Beispiel \"Pools\").",
       "Stellen Sie \"Von\" und \"Bis\" ein. Der Bericht wird sofort aktualisiert.",
       "Lesen Sie die Karten: jeder Vertrag mit Laufzeit, Betrag, Anzahl der Angebote und \"Warum gewählt\".",
@@ -613,7 +638,7 @@
     "summary": "Ein Dokument mit allem, was ein neuer Vorstand am ersten Tag braucht.",
     "keywords": "übergabe uebergabe übergabepaket uebergabepaket neuer vorstand neuer präsident praesident wechsel zusammenfassung paket dokument drucken pdf kontinuität kontinuitaet handover new board",
     "steps": [
-      "Klicken Sie auf der Seite Heute auf \"📦 Übergabepaket erstellen\" oder auf den Reiter \"📦 Übergabepaket\".",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Übergabepaket\" (auf dem Computer auch \"📦 Übergabepaket erstellen\" auf der Seite Heute).",
       "Warten Sie einen Moment, während es erstellt wird.",
       "Klicken Sie auf \"🖨 Drucken / PDF\" und wählen Sie einen Drucker oder \"Als PDF speichern\".",
       "Abschnitt 10 listet auf, was außerhalb des Systems übergeben werden muss (Schlüssel, Bankvollmachten, Originaldokumente)."
@@ -625,7 +650,7 @@
     "summary": "Jede Änderung in Memoria wird automatisch protokolliert und kann weder bearbeitet noch gelöscht werden.",
     "keywords": "aktivität aktivitaet protokoll verlauf änderungen aenderungen wer hat was geändert geaendert nachverfolgung gelöscht geloescht bearbeitet wann activity log history audit",
     "steps": [
-      "Klicken Sie auf den Reiter \"🕒 Aktivität\".",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Aktivität\".",
       "Die Änderungen sind nach Tag gruppiert: Uhrzeit, Name, was hinzugefügt, geändert oder gelöscht wurde.",
       "Bei Änderungen listet \"Geändert:\" die Felder auf.",
       "Klicken Sie unten auf \"Ältere laden\", um frühere Änderungen zu sehen."
@@ -637,7 +662,7 @@
     "summary": "Besuche, Tage, Zeit, angelegte oder geänderte Einträge und KI-Anfragen je Vorstandsmitglied, für jeden Zeitraum – und alles als Excel.",
     "keywords": "nutzung statistik wer hat gearbeitet wie viel zeit stunden besuche anmeldungen aktivitaet pro person mitglied testphase bewertung bericht exportieren excel protokoll wer hat eintraege",
     "steps": [
-      "Klicken Sie auf den Reiter \"📈 Nutzung\" (Gruppe \"Berichte\").",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Nutzung\".",
       "Wählen Sie den Zeitraum: \"Test Okt.–Dez. 2026\", \"Dieser Monat\", \"Letzte 30 Tage\", \"Seit Beginn\", oder geben Sie \"Von\" und \"Bis\" ein.",
       "Die Tabelle zeigt je Vorstandsmitglied: \"Besuche\", \"Nutzungstage\", \"Zeit (h:mm)\", Einträge \"Angelegt\", \"Geändert\" und \"Gelöscht\", \"KI-Anfragen\" und den \"Letzter Besuch\". Die letzte Zeile ist die Summe.",
       "Klicken Sie auf \"⬇ Excel: Übersicht, Besuche und alle Änderungen\", um alles für diesen Zeitraum herunterzuladen.",
@@ -654,7 +679,7 @@
     "summary": "Eine ZIP-Datei mit allen Einträgen in Excel und allen angehängten Dokumenten, unabhängig von der App.",
     "keywords": "export exportieren herunterladen download sicherung backup kopie zip excel alle daten dokumente archiv speichern alles export download backup",
     "steps": [
-      "Klicken Sie auf den Reiter \"💾 Export\".",
+      "Klicken Sie auf \"Mehr\" und dann auf die Kachel \"Export\".",
       "Klicken Sie auf \"💾 Alles herunterladen (ZIP)\".",
       "Warten Sie, während sie erstellt wird; bei vielen Dokumenten kann das einige Minuten dauern.",
       "Speichern Sie die ZIP-Datei an einem sicheren Ort, zum Beispiel im eigenen Laufwerk der Gemeinschaft."

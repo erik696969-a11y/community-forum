@@ -8,11 +8,12 @@ import { useEffect, useMemo, useState } from 'react';
 import { supabase } from '../../../lib/supabaseClient';
 import { formatDate } from '../../../lib/formatDate';
 import {
-  mt, cleanFormValues, todayIso, daysUntil, relativeDue,
+  mt, cleanFormValues, todayIso, addDaysIso, daysUntil, relativeDue,
   TASK_STATUSES, OPEN_TASK_STATUSES, EXECUTOR_ROLES,
 } from '../../../lib/memoriaI18n';
 import { Field, Pill, ErrorBox, DetailRow, DemoPill, StatTile } from './MemoriaUi';
 import Attachments, { removeEntityExtras } from './Attachments';
+import { activePositions, isMyTask, taskGroup } from '../../../lib/memoriaMyTasks';
 
 const EMPTY_FORM = {
   title: '',
@@ -29,6 +30,8 @@ const EMPTY_FORM = {
   tender_id: '',
   contract_id: '',
 };
+const GROUP_ORDER = ['overdue', 'week', 'later', 'noDate', 'closed'];
+const GROUP_LABEL = { overdue: 'groupOverdue', week: 'groupWeek', later: 'groupLater', noDate: 'groupNoDate' };
 const STATUS_TONE = { not_started: 'neutral', in_progress: 'harbor', blocked: 'red', done: 'green', cancelled: 'neutral' };
 
 function toForm(t) {
@@ -44,7 +47,7 @@ export function isTaskOverdue(t) {
   return OPEN_TASK_STATUSES.includes(t.status) && t.due_date && t.due_date < todayIso();
 }
 
-export default function TasksPanel({ lang, onChanged, presetDecisionId = null }) {
+export default function TasksPanel({ lang, onChanged, presetDecisionId = null, start = null, profile = null }) {
   const [tasks, setTasks] = useState([]);
   const [decisions, setDecisions] = useState([]);
   const [tenders, setTenders] = useState([]);
@@ -60,6 +63,9 @@ export default function TasksPanel({ lang, onChanged, presetDecisionId = null })
   const [decisionFilter, setDecisionFilter] = useState(presetDecisionId || '');
   const [expanded, setExpanded] = useState({});
   const [noteDraft, setNoteDraft] = useState({});
+  const [mandates, setMandates] = useState([]);
+  // „Moje“ / „Celý board“; kým sa nenačíta, nevieme, či má človek vlastné úlohy.
+  const [scope, setScope] = useState(null);
 
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
@@ -67,12 +73,14 @@ export default function TasksPanel({ lang, onChanged, presetDecisionId = null })
   const [formError, setFormError] = useState('');
 
   async function load() {
-    const [tRes, dRes, tdRes, cRes] = await Promise.all([
+    const [tRes, dRes, tdRes, cRes, mRes] = await Promise.all([
       supabase.from('memoria_tasks').select('*').order('due_date', { ascending: true, nullsFirst: false }),
       supabase.from('memoria_decisions').select('id, title, decided_on, is_demo').order('decided_on', { ascending: false }),
       supabase.from('memoria_tenders').select('id, title').order('created_at', { ascending: false }),
       supabase.from('memoria_contracts').select('id, subject').order('created_at', { ascending: false }),
+      supabase.from('memoria_mandates').select('profile_id, position, starts_on, ends_on, ended_on'),
     ]);
+    setMandates(mRes.data || []);
     const firstError = tRes.error || dRes.error || tdRes.error || cRes.error;
     setLoadError(firstError ? firstError.message : '');
     setTasks(tRes.data || []);
@@ -105,6 +113,24 @@ export default function TasksPanel({ lang, onChanged, presetDecisionId = null })
     if (presetDecisionId) setDecisionFilter(presetDecisionId);
   }, [presetDecisionId]);
 
+  // Otvorené z „Pridať“: rovno nová úloha.
+  useEffect(() => {
+    if (start?.kind === 'new') openNew();
+  }, [start?.at]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const me = useMemo(
+    () => ({ fullName: profile?.full_name || '', positions: activePositions(mandates, profile?.id, todayIso()) }),
+    [profile, mandates]
+  );
+  const mineOpen = useMemo(
+    () => tasks.filter((t) => OPEN_TASK_STATUSES.includes(t.status) && isMyTask(t, me)).length,
+    [tasks, me]
+  );
+  // Predvolene „Moje“, ak nejaké mám; inak celý board. Pri filtri podľa uznesenia vždy celý board.
+  useEffect(() => {
+    if (scope === null && !loadingData) setScope(mineOpen > 0 && !presetDecisionId ? 'mine' : 'board');
+  }, [scope, loadingData, mineOpen, presetDecisionId]);
+
   const decisionById = useMemo(() => Object.fromEntries(decisions.map((d) => [d.id, d])), [decisions]);
   const tenderTitle = useMemo(() => Object.fromEntries(tenders.map((t) => [t.id, t.title])), [tenders]);
   const contractSubject = useMemo(() => Object.fromEntries(contracts.map((c) => [c.id, c.subject])), [contracts]);
@@ -119,8 +145,14 @@ export default function TasksPanel({ lang, onChanged, presetDecisionId = null })
     };
   }, [tasks]);
 
+  const today = todayIso();
+  const weekEnd = addDaysIso(today, 7);
+  const groupOf = (t) => (OPEN_TASK_STATUSES.includes(t.status) ? taskGroup(t, today, weekEnd) : 'closed');
+  const showGroups = view === 'open';
+
   const visible = tasks
     .filter((t) => {
+      if (scope === 'mine' && !isMyTask(t, me)) return false;
       if (view === 'open' && !OPEN_TASK_STATUSES.includes(t.status)) return false;
       if (view === 'overdue' && !isTaskOverdue(t)) return false;
       if (view === 'blocked' && t.status !== 'blocked') return false;
@@ -137,9 +169,9 @@ export default function TasksPanel({ lang, onChanged, presetDecisionId = null })
       return true;
     })
     .sort((a, b) => {
-      // Po termíne navrch, potom podľa termínu, bez termínu na koniec.
-      const ao = isTaskOverdue(a) ? 0 : 1;
-      const bo = isTaskOverdue(b) ? 0 : 1;
+      // Po termíne navrch, potom do 7 dní, neskôr, bez termínu; v skupine vysoká priorita a termín.
+      const ao = GROUP_ORDER.indexOf(groupOf(a));
+      const bo = GROUP_ORDER.indexOf(groupOf(b));
       if (ao !== bo) return ao - bo;
       if (a.priority !== b.priority) return a.priority === 'high' ? -1 : 1;
       return (a.due_date || '9999') < (b.due_date || '9999') ? -1 : 1;
@@ -345,9 +377,31 @@ export default function TasksPanel({ lang, onChanged, presetDecisionId = null })
 
   return (
     <div>
-      <p className="text-sm text-ink/60 mb-4">{mt(lang, 'tasksIntro')}</p>
+      <h2 className="font-display text-3xl text-harbor mb-3">{mt(lang, 'myTasksTitle')}</h2>
+      <p className="text-sm text-ink/60 mb-4 hidden sm:block">{mt(lang, 'tasksIntro')}</p>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
+      <div role="tablist" className="flex bg-sand-dark rounded-xl p-1 mb-2">
+        {[
+          { key: 'mine', label: mt(lang, 'scopeMine', { n: mineOpen }), active: scope === 'mine' && view !== 'done', onClick: () => { setScope('mine'); setView('open'); } },
+          { key: 'board', label: mt(lang, 'scopeBoard', { n: stats.open }), active: scope === 'board' && view !== 'done', onClick: () => { setScope('board'); setView('open'); } },
+          { key: 'done', label: mt(lang, 'scopeDone'), active: view === 'done', onClick: () => { setScope('board'); setView('done'); } },
+        ].map((b) => (
+          <button
+            key={b.key}
+            type="button"
+            role="tab"
+            aria-selected={b.active}
+            onClick={b.onClick}
+            className={`flex-1 min-h-[40px] rounded-lg text-[13px] sm:text-sm px-1.5 whitespace-nowrap ${b.active ? 'bg-white text-harbor font-bold shadow-sm' : 'text-ink/70 font-medium'}`}
+          >
+            {b.label}
+          </button>
+        ))}
+      </div>
+      {scope === 'mine' && view !== 'done' && <p className="text-xs text-ink/50 mb-4">{mt(lang, 'mineHint')}</p>}
+      {!(scope === 'mine' && view !== 'done') && <div className="mb-4" />}
+
+      <div className="hidden sm:grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
         <StatTile label={mt(lang, 'statOpen')} value={stats.open} active={view === 'open'} onClick={() => setView('open')} />
         <StatTile label={mt(lang, 'statOverdue')} value={stats.overdue} tone={stats.overdue ? 'red' : 'neutral'} active={view === 'overdue'} onClick={() => setView('overdue')} />
         <StatTile label={mt(lang, 'statBlocked')} value={stats.blocked} tone={stats.blocked ? 'ochre' : 'neutral'} active={view === 'blocked'} onClick={() => setView('blocked')} />
@@ -356,20 +410,20 @@ export default function TasksPanel({ lang, onChanged, presetDecisionId = null })
 
       <div className="flex flex-wrap items-center gap-2 mb-4">
         <input className="input-field !w-auto flex-1 min-w-[12rem]" placeholder={mt(lang, 'search')} value={query} onChange={(e) => setQuery(e.target.value)} />
-        <select className="input-field !w-auto" value={roleFilter} onChange={(e) => setRoleFilter(e.target.value)}>
+        <select className="input-field !w-auto hidden sm:block" value={roleFilter} onChange={(e) => setRoleFilter(e.target.value)}>
           <option value="">{mt(lang, 'executorRole')}: {mt(lang, 'all')}</option>
           {EXECUTOR_ROLES.map((r) => (
             <option key={r} value={r}>{mt(lang, `role_${r}`)}</option>
           ))}
         </select>
-        <select className="input-field !w-auto max-w-[16rem]" value={decisionFilter} onChange={(e) => setDecisionFilter(e.target.value)}>
+        <select className="input-field !w-auto max-w-[16rem] hidden sm:block" value={decisionFilter} onChange={(e) => setDecisionFilter(e.target.value)}>
           <option value="">{mt(lang, 'fromDecision')}: {mt(lang, 'all')}</option>
           {decisions.map((d) => (
             <option key={d.id} value={d.id}>{d.title}</option>
           ))}
         </select>
         {view !== 'all' && (
-          <button className="text-sm text-harbor hover:underline" onClick={() => setView('all')}>{mt(lang, 'all')}</button>
+          <button className="text-sm text-harbor hover:underline hidden sm:inline" onClick={() => setView('all')}>{mt(lang, 'all')}</button>
         )}
         {editingId === null && (
           <button className="btn-primary text-sm" onClick={openNew}>+ {mt(lang, 'newTask')}</button>
@@ -384,16 +438,26 @@ export default function TasksPanel({ lang, onChanged, presetDecisionId = null })
       ) : tasks.length === 0 ? (
         <p className="text-ink/60">{mt(lang, 'empty')}</p>
       ) : visible.length === 0 ? (
-        <p className="text-ink/60">{mt(lang, 'noMatches')}</p>
+        <p className="text-ink/60">{scope === 'mine' && view === 'open' && !query ? mt(lang, 'mineEmpty') : mt(lang, 'noMatches')}</p>
       ) : (
         <div className="space-y-3">
-          {visible.map((t) => {
-            if (editingId === t.id) return <div key={t.id}>{formBlock}</div>;
+          {visible.map((t, idx) => {
+            const group = groupOf(t);
+            const header =
+              showGroups && GROUP_LABEL[group] && (idx === 0 || groupOf(visible[idx - 1]) !== group) ? (
+                <p className={`text-xs font-semibold uppercase tracking-wider pt-2 ${group === 'overdue' ? 'text-red-700' : 'text-ink/50'}`}>
+                  {mt(lang, GROUP_LABEL[group])}
+                </p>
+              ) : null;
+            if (editingId === t.id) return <div key={t.id}>{header}{formBlock}</div>;
             const overdue = isTaskOverdue(t);
+            const isOpen = OPEN_TASK_STATUSES.includes(t.status);
             const dec = decisionById[t.decision_id];
             const left = daysUntil(t.due_date);
             return (
-              <div key={t.id} className={`card p-4 ${overdue ? 'border-l-4 border-l-red-500' : ''}`}>
+              <div key={t.id} className="space-y-3">
+              {header}
+              <div className={`card p-4 ${overdue ? 'border-l-4 border-l-red-500' : ''}`}>
                 <div className="flex items-start justify-between gap-3 flex-wrap sm:flex-nowrap">
                   <div className="min-w-0">
                     <p className="font-semibold text-ink">
@@ -420,7 +484,7 @@ export default function TasksPanel({ lang, onChanged, presetDecisionId = null })
                     )}
                   </div>
                   {editingId === null && (
-                    <div className="flex flex-col items-end gap-2 flex-shrink-0">
+                    <div className="hidden sm:flex flex-col items-end gap-2 flex-shrink-0">
                       <select
                         className="input-field !w-auto text-sm py-1"
                         value={t.status}
@@ -438,11 +502,44 @@ export default function TasksPanel({ lang, onChanged, presetDecisionId = null })
                     </div>
                   )}
                 </div>
+                {editingId === null && isOpen && (
+                  <div className="flex gap-2 mt-3">
+                    <button type="button" className="btn-primary text-sm flex-1 min-h-[44px]" onClick={() => changeStatus(t, 'done')}>
+                      {mt(lang, 'taskDoneBtn')}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-secondary text-sm flex-1 min-h-[44px]"
+                      onClick={() => {
+                        if (!expanded[t.id]) toggle(t);
+                        setTimeout(() => document.getElementById(`task-note-${t.id}`)?.focus(), 50);
+                      }}
+                    >
+                      {mt(lang, 'taskNoteBtn')}
+                    </button>
+                  </div>
+                )}
                 <button className="text-xs text-harbor/70 hover:text-harbor mt-3" onClick={() => toggle(t)}>
                   {expanded[t.id] ? `▾ ${mt(lang, 'showLess')}` : `▸ ${mt(lang, 'showMore')}`}
                 </button>
                 {expanded[t.id] && (
                   <div className="mt-3 space-y-3 border-t border-ink/10 pt-3">
+                    {editingId === null && (
+                      <div className="sm:hidden flex flex-wrap items-center gap-3">
+                        <select
+                          className="input-field !w-auto text-sm py-1"
+                          value={t.status}
+                          onChange={(e) => changeStatus(t, e.target.value)}
+                          aria-label={mt(lang, 'status')}
+                        >
+                          {TASK_STATUSES.map((s) => (
+                            <option key={s} value={s}>{mt(lang, `taskStatus_${s}`)}</option>
+                          ))}
+                        </select>
+                        <button className="text-sm text-harbor hover:underline" onClick={() => openEdit(t)}>{mt(lang, 'edit')}</button>
+                        <button className="text-sm text-red-600 hover:underline" onClick={() => handleDelete(t)}>{mt(lang, 'delete')}</button>
+                      </div>
+                    )}
                     <DetailRow label={mt(lang, 'description')}>{t.description}</DetailRow>
                     <DetailRow label={mt(lang, 'completedOn')}>{t.completed_on ? formatDate(t.completed_on, lang) : null}</DetailRow>
                     <DetailRow label={mt(lang, 'tender')}>{tenderTitle[t.tender_id] || null}</DetailRow>
@@ -451,6 +548,7 @@ export default function TasksPanel({ lang, onChanged, presetDecisionId = null })
                       <p className="text-xs font-semibold text-ink/50 uppercase tracking-wide mb-1">{mt(lang, 'progressLog')}</p>
                       <div className="flex gap-2 mb-2">
                         <input
+                          id={`task-note-${t.id}`}
                           className="input-field !w-auto flex-1 text-sm"
                           placeholder={mt(lang, 'notePlaceholder')}
                           value={noteDraft[t.id] || ''}
@@ -485,6 +583,7 @@ export default function TasksPanel({ lang, onChanged, presetDecisionId = null })
                     <Attachments lang={lang} entityType="task" entityId={t.id} defaultType="other" />
                   </div>
                 )}
+              </div>
               </div>
             );
           })}

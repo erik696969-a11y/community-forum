@@ -1,38 +1,54 @@
 {
   "open": {
     "title": "Abrir Memoria y orientarse",
-    "summary": "Dónde está Memoria, cómo se organizan las pestañas y cómo volver al inicio.",
-    "keywords": "abrir inicio empezar entrar acceder donde dónde encontrar menu menú pestañas navegar navegacion navegación moverse primera vez principiante como usar cómo usar login home",
+    "summary": "Dónde está Memoria, los cinco botones principales y cómo llegar a cualquier otra pantalla.",
+    "keywords": "abrir inicio empezar entrar acceder donde dónde encontrar menu menú pestañas navegar navegacion navegación moverse primera vez principiante como usar cómo usar login home más todo recuadros barra inferior móvil teléfono",
     "steps": [
-      "Inicie sesión en Mi Hacienda como de costumbre.",
-      "En la barra oscura de la parte superior de cualquier página, haga clic en \"Memoria\" (junto al pequeño icono del árbol). También puede ir a \"Administración\" y hacer clic en el primer botón, \"Memoria\".",
-      "Memoria siempre se abre en la pestaña \"🏠 Hoy\".",
-      "Debajo del título verá una fila de pestañas en tres grupos: \"Gobierno\" (reuniones, decisiones, tareas, plazos), \"Proveedores y gastos\" (proveedores, ofertas, contratos, facturas, presupuesto) e \"Informes\" (Pregunte a Memoria, Resumen, Dossier de traspaso, Actividad, Exportar, Ayuda).",
-      "Haga clic en una pestaña para abrirla. La pestaña en la que se encuentra tiene una línea naranja debajo.",
-      "Para volver al inicio, haga clic en \"🏠 Hoy\". Si recarga la página, Memoria también vuelve a \"Hoy\"."
+      "Inicie sesión en Mi Hacienda como siempre.",
+      "Haga clic en \"Memoria\" en la barra oscura de arriba de cualquier página (junto al pequeño árbol). En el teléfono, abra el menú de Mi Hacienda y pulse \"Memoria\". También puede ir a \"Admin\" y hacer clic en \"Memoria\".",
+      "Memoria siempre se abre en \"Hoy\".",
+      "Hay cinco botones principales, iguales en el ordenador (en una barra debajo del título) y en el teléfono (en una barra en la parte inferior de la pantalla): \"Hoy\", \"Tareas\", \"+ Añadir\", \"Preguntar\" y \"Más\".",
+      "Todo lo demás está en \"Más\": recuadros para Decisiones, Reuniones, Calendario, Proveedores, Contratos, Facturas, Informes y otros. Haga clic en un recuadro para abrirlo.",
+      "Para volver a los recuadros, haga clic en \"← Todo\" encima de la pantalla. Para volver al inicio, haga clic en \"Hoy\"."
     ],
     "tips": [
-      "Solo los miembros de la Junta pueden ver Memoria. Los propietarios nunca la ven.",
-      "Memoria usa el idioma que eligió en la barra superior (EN, ES, FR, DE).",
+      "Solo los miembros de la Junta ven Memoria. Los propietarios nunca la ven.",
+      "Memoria usa el idioma de su perfil (en el ordenador también el selector EN, ES, FR, DE de la barra superior).",
       "¿Perdido? Haga clic en \"❓ Ayuda\" y escriba su pregunta con sus propias palabras."
     ]
   },
   "today": {
     "title": "Entender la pantalla Hoy",
-    "summary": "Qué muestra la primera pantalla: cifras clave, lo que requiere atención, la próxima reunión y los próximos 30 días.",
-    "keywords": "hoy inicio panel resumen pantalla principal requiere atencion atención avisos alertas punto rojo naranja proxima próxima reunion reunión plazos gastos actividad reciente dashboard",
+    "summary": "Qué le dicen los cuatro recuadros, \"Requiere atención\" y la próxima reunión.",
+    "keywords": "hoy inicio portada panel resumen recuadros cifras números requiere atención avisos alertas punto rojo próxima reunión proxima mis tareas plazos gasto",
     "steps": [
-      "Haga clic en \"🏠 Hoy\".",
-      "Arriba verá cuatro recuadros con cifras: \"Tareas abiertas\", \"Plazos en 30 días\", \"Contratos vigentes\" y \"Gastado en\" este año. Haga clic en un recuadro para abrir la pestaña correspondiente.",
-      "Debajo está \"🔔 Requiere atención\": una lista de asuntos que requieren acción, por ejemplo una tarea vencida o un contrato cuyo plazo de preaviso está cerca. Un punto rojo significa urgente o vencido, naranja significa próximo, gris es información.",
-      "Haga clic en cualquier línea de \"Requiere atención\" para ir directamente al registro.",
-      "La tarjeta \"🗓️ Próxima reunión\" muestra la próxima reunión prevista y si se cumple el plazo de convocatoria. Haga clic en ella para abrir la reunión.",
-      "La tarjeta \"📅 Próximos 30 días\" enumera los próximos plazos. \"Ver todo →\" abre el Calendario.",
-      "\"💶 Gasto … por categoría\" muestra las facturas de este año por categoría, y \"🕒 Actividad reciente\" muestra los últimos cambios.",
-      "Abajo, los botones \"💬 Pregunte a Memoria\" y \"📦 Preparar dossier de traspaso\" abren esas herramientas."
+      "Haga clic en \"Hoy\".",
+      "Arriba verá cuatro recuadros: \"Mis tareas\" (tareas a su nombre; si no tiene ninguna, todas las abiertas), \"Plazos\" (próximos 30 días), \"Contratos vigentes\" y \"Gastado en\" este año. Haga clic en un recuadro para abrir la pantalla correspondiente.",
+      "Debajo está \"🔔 Requiere atención\": cosas que hay que hacer, por ejemplo una tarea vencida o un contrato cuyo plazo de preaviso se acerca. Un punto rojo es urgente o vencido, naranja es próximo, gris es información.",
+      "En el teléfono solo se muestran las tres primeras líneas; haga clic en \"Ver las\" para ver la lista completa. Haga clic en una línea para ir directamente al registro.",
+      "La tarjeta \"🗓️ Próxima reunión\" muestra la siguiente reunión prevista y si se cumple el plazo de convocatoria. Haga clic para abrir la reunión.",
+      "En el ordenador verá además \"📅 Próximos 30 días\", \"💶 Gasto en\" (este año por categoría) y \"🕒 Actividad reciente\"."
     ],
     "tips": [
-      "Memoria solo informa de hechos que constan en los registros. Nunca le dice a la Junta qué debe decidir."
+      "Memoria solo informa de hechos registrados. Nunca dice a la Junta qué decidir."
+    ]
+  },
+  "add": {
+    "title": "Añadir cualquier cosa: foto o PDF, o a mano",
+    "summary": "Un solo botón para todo lo que registra: Memoria reconoce facturas, contratos y actas y rellena el formulario.",
+    "keywords": "añadir anadir nuevo registrar introducir foto imagen cámara camara escanear pdf subir documento reconocer factura contrato acta oferta botón más crear dónde añado",
+    "steps": [
+      "Haga clic en \"+ Añadir\" (el botón naranja en el centro de la barra).",
+      "Para registrar un documento, haga clic en \"Cámara\" (en el teléfono) para hacer una foto, o en \"Elegir archivo\" para elegir un PDF o una foto.",
+      "Espere unos segundos mientras Memoria reconoce el documento y lo lee.",
+      "Una factura o un contrato abre su formulario ya rellenado. Un acta abre la importación de actas en Reuniones. Revise cada campo, complete lo que falte y haga clic en \"Guardar\". El archivo se adjunta automáticamente.",
+      "Una oferta debe pertenecer a una licitación: Memoria muestra un botón para abrir \"Licitaciones y ofertas\", donde se usa \"Subir ofertas\".",
+      "Para escribir algo usted mismo, haga clic en un recuadro bajo \"O añadir a mano\": Tarea, Decisión, Reunión, Factura, Contrato o Proveedor. El formulario vacío se abre enseguida."
+    ],
+    "tips": [
+      "No se guarda nada hasta que pulse \"Guardar\". Memoria propone, la Junta confirma.",
+      "Si Memoria no sabe qué documento es, elija el recuadro correcto a mano; podrá adjuntar el archivo en el formulario.",
+      "Los archivos pueden tener hasta 10 MB (PDF, JPG, PNG o WEBP)."
     ]
   },
   "demo": {
@@ -54,7 +70,7 @@
     "summary": "Escriba una pregunta y Memoria responde a partir de sus registros y de los Estatutos, y puede indicarle dónde hacer clic.",
     "keywords": "preguntar pregunta consulta chat asistente ia ai buscar encontrar respuesta como cómo donde dónde que qué quien quién cuando cuándo coste historial por que por qué explicar ayuda",
     "steps": [
-      "Haga clic en la pestaña \"💬 Pregunte a Memoria\" (o en el botón \"💬 Pregunte a Memoria\" de Hoy).",
+      "Haga clic en \"Preguntar\" (en el teléfono, en la barra inferior).",
       "Antes de su primera pregunta verá preguntas de ejemplo. Haga clic en una para probarla.",
       "O escriba su propia pregunta en el cuadro de abajo, con sus propias palabras. Por ejemplo: \"¿Dónde puedo ver todas las ofertas de limpieza de la piscina y cómo las comparo?\"",
       "Haga clic en \"Preguntar\" (o pulse Intro). Espere unos segundos mientras se muestra \"Memoria está revisando los registros…\".",
@@ -73,7 +89,7 @@
     "summary": "Cada acuerdo recibe un responsable de ejecutarlo, un miembro de la Junta que lo supervisa y un plazo.",
     "keywords": "tarea tareas pendiente pendientes seguimiento accion acción acuerdo responsable plazo vencimiento fecha limite límite asignar quien quién hace que qué crear nueva añadir anadir todo",
     "steps": [
-      "Haga clic en la pestaña \"✅ Seguimiento\".",
+      "Haga clic en \"Tareas\".",
       "Haga clic en \"+ Nueva tarea\" (a la derecha, encima de la lista).",
       "Escriba el \"Título\", por ejemplo \"Pedir 3 ofertas para la puerta del garaje\".",
       "En \"Acuerdo / decisión\", elija la decisión de la que procede esta tarea (si la hay).",
@@ -83,23 +99,25 @@
       "Haga clic en \"Guardar\". La tarea aparece ahora en la lista, en el Calendario, en Hoy y en el email semanal."
     ],
     "tips": [
-      "Las tareas también se crean automáticamente al importar un acta o al registrar una decisión desde una reunión."
+      "Las tareas también se crean automáticamente al importar un acta o al registrar una decisión desde una reunión.",
+      "Más rápido desde cualquier pantalla: haga clic en \"+ Añadir\" y luego en el recuadro \"Tarea\"."
     ]
   },
   "task-progress": {
     "title": "Anotar el avance de una tarea, marcarla como bloqueada o cumplida",
-    "summary": "Cambie el estado de una tarea y mantenga un breve historial de lo ocurrido.",
-    "keywords": "tarea avance progreso actualizar estado cumplida cumplido terminada hecha completada bloqueada bloqueado atascada nota historial en curso cerrar tarea marcar",
+    "summary": "Vea sus propias tareas, márquelas como hechas y mantenga un breve historial.",
+    "keywords": "tarea avance progreso actualizar estado cumplida cumplido terminada hecha completada bloqueada bloqueado atascada nota historial en curso cerrar tarea marcar mis tareas mías toda la junta",
     "steps": [
-      "Haga clic en la pestaña \"✅ Seguimiento\" y busque la tarea (use \"Buscar…\" si la lista es larga).",
-      "Para añadir una nota: haga clic en \"▸ Ver detalles\" en la tarea, escriba en el cuadro bajo \"Avance\" (por ejemplo \"3 ofertas solicitadas, respuestas antes del 15/10\") y haga clic en \"Añadir nota\".",
-      "Para cambiar el estado: use el pequeño desplegable a la derecha de la tarjeta de la tarea.",
-      "Elija \"En curso\" cuando empiece el trabajo. Una pequeña ventana pide una nota opcional; haga clic en Aceptar.",
-      "Elija \"Bloqueado\" si está atascada. Debe escribir el motivo; la tarea aparece entonces en \"Requiere atención\".",
-      "Elija \"Cumplido\" cuando esté terminada. Memoria registra la fecha de hoy como \"Cumplido el\" y pasa la tarea a \"Cumplidas\"."
+      "Haga clic en \"Tareas\". Primero verá \"Mías\": tareas en las que su nombre figura como responsable o supervisor. \"Toda la Junta\" muestra todas las abiertas, \"Hechas\" las terminadas.",
+      "Las tareas se agrupan en \"Vencidas\", \"Próximos 7 días\", \"Más adelante\" y \"Sin plazo\".",
+      "Cuando una tarea esté terminada, haga clic en \"✓ Hecha\" en su tarjeta. Una pequeña ventana pide una nota opcional; haga clic en Aceptar. Memoria registra la fecha de hoy como \"Cumplido el\".",
+      "Para añadir una nota, haga clic en \"Añadir nota\", escriba en el cuadro bajo \"Avance\" (por ejemplo \"3 ofertas solicitadas, respuestas antes del 15/10\") y haga clic en \"Añadir nota\" al lado.",
+      "Para poner \"En curso\" o \"Bloqueado\", use el desplegable de estado (en el teléfono: primero \"▸ Ver detalles\"). Para \"Bloqueado\" debe escribir el motivo; la tarea aparece entonces en \"Requiere atención\".",
+      "Use \"Buscar…\" si la lista es larga."
     ],
     "tips": [
-      "Los cuatro recuadros de arriba (\"Abiertas\", \"Vencidas\", \"Bloqueadas\", \"Cumplidas\") son filtros: haga clic en uno para ver solo esas tareas. Haga clic en \"Todos\" para verlo todo."
+      "Memoria reconoce \"sus\" tareas por su nombre completo en \"Nombre / empresa\" o \"Supervisado por\", o por su cargo (presidente, vicepresidente). Escriba nombres completos en las tareas para que cada uno vea las suyas.",
+      "En el ordenador los cuatro recuadros \"Abiertas\", \"Vencidas\", \"Bloqueadas\", \"Cumplidas\" también sirven de filtro."
     ]
   },
   "obligation-new": {
@@ -107,7 +125,7 @@
     "summary": "Memoria recuerda a la Junta las revisiones, renovaciones de seguros y otras obligaciones periódicas.",
     "keywords": "calendario plazo periodico periódico obligacion obligación revision revisión inspeccion inspección seguro renovacion renovación ascensor extintor extintores piscina certificado obligacion legal recordatorio anual mensual",
     "steps": [
-      "Haga clic en la pestaña \"📅 Calendario\".",
+      "Haga clic en \"Más\" y luego en el recuadro \"Calendario\".",
       "Haga clic en \"+ Nueva obligación\" (a la derecha).",
       "Escriba el \"Título\", por ejemplo \"Inspección del ascensor\".",
       "Elija la \"Categoría\" (por ejemplo \"Revisión técnica\" o \"Seguros\").",
@@ -125,7 +143,7 @@
     "summary": "Registre que se ha hecho, con el justificante; Memoria adelanta la próxima fecha.",
     "keywords": "calendario obligacion obligación cumplida hecha realizada revision revisión inspeccion inspección superada certificado justificante deficiencias proxima próxima fecha marcar como cumplida",
     "steps": [
-      "Haga clic en la pestaña \"📅 Calendario\" y luego en el selector \"Obligaciones periódicas\".",
+      "Haga clic en \"Más\" y luego en el recuadro \"Calendario\" y luego en el selector \"Obligaciones periódicas\".",
       "Busque la obligación y haga clic en \"✓ Marcar como cumplida\".",
       "Compruebe la fecha en \"Cumplida el\".",
       "En \"Justificante (certificado, n.º de acta)\" escriba el número del certificado o del acta.",
@@ -142,7 +160,7 @@
     "summary": "Cree la reunión, deje que Memoria proponga puntos del orden del día a partir de los asuntos abiertos y compruebe los plazos legales.",
     "keywords": "reunion reunión planificar nueva junta directiva junta general ordinaria extraordinaria orden del dia día convocatoria proponer puntos agenda programar meeting",
     "steps": [
-      "Haga clic en la pestaña \"🗓️ Reuniones\".",
+      "Haga clic en \"Más\" y luego en el recuadro \"Reuniones\".",
       "Haga clic en \"+ Nueva reunión\".",
       "Escriba el \"Título\", elija el \"Tipo\" (Junta Directiva o Junta General), la \"Fecha\" y, si lo desea, la \"Hora\" y el \"Lugar / enlace\".",
       "Haga clic en \"Guardar\". Se abre el orden del día de la nueva reunión.",
@@ -153,7 +171,8 @@
     ],
     "tips": [
       "Cuando haya enviado la convocatoria, haga clic en \"Editar\" y rellene \"Convocatoria enviada el\"; la comprobación se pone en verde.",
-      "Las reuniones de la Junta Directiva requieren 8 días de antelación y las Juntas Generales 15 días (Estatutos)."
+      "Las reuniones de la Junta Directiva requieren 8 días de antelación y las Juntas Generales 15 días (Estatutos).",
+      "Más rápido desde cualquier pantalla: haga clic en \"+ Añadir\" y luego en el recuadro \"Reunión\"."
     ]
   },
   "meeting-print": {
@@ -161,7 +180,7 @@
     "summary": "Memoria prepara una convocatoria y un acta para imprimir; también puede guardarlas como PDF.",
     "keywords": "imprimir convocatoria acta pdf guardar reunion reunión papel enviar propietarios print",
     "steps": [
-      "Haga clic en la pestaña \"🗓️ Reuniones\".",
+      "Haga clic en \"Más\" y luego en el recuadro \"Reuniones\".",
       "En la reunión, haga clic en \"▸ Orden del día\".",
       "Haga clic en \"🖨 Imprimir convocatoria\". Se abre la ventana de impresión del navegador.",
       "Elija una impresora, o elija \"Guardar como PDF\" como destino para obtener un archivo.",
@@ -176,12 +195,12 @@
     "summary": "Escriba el resultado de cada punto del orden del día y convierta las decisiones en registros y tareas de seguimiento.",
     "keywords": "reunion reunión resultado celebrada despues después registrar decision decisión acuerdo acta punto orden del dia día votacion votación tarea seguimiento",
     "steps": [
-      "Haga clic en la pestaña \"🗓️ Reuniones\", busque la reunión y haga clic en \"Editar\".",
+      "Haga clic en \"Más\" y luego en el recuadro \"Reuniones\", busque la reunión y haga clic en \"Editar\".",
       "Ponga el \"Estado\" en \"Celebrada\", rellene \"Asistentes\" y \"Quórum alcanzado\" y haga clic en \"Guardar\".",
       "Haga clic en \"▸ Orden del día\". Cada punto tiene ahora un cuadro \"Resultado\".",
       "Escriba lo que se decidió y haga clic en \"Guardar resultado\".",
       "Para una decisión, haga clic en \"⚖️ Registrar como decisión\". Se guarda en \"⚖️ Decisiones\".",
-      "Memoria pregunta si desea crear una tarea de seguimiento. Haga clic en Aceptar; la tarea aparece en \"✅ Seguimiento\"."
+      "Memoria pregunta si desea crear una tarea de seguimiento. Haga clic en Aceptar; la tarea aparece en \"Tareas\"."
     ],
     "tips": [
       "Más rápido: si el acta ya está redactada, use \"📄 Importar acta (IA)\" (vea la guía \"Importar el acta de una reunión\")."
@@ -192,7 +211,7 @@
     "summary": "Suba el acta aprobada; la IA propone puntos del orden del día, acuerdos y tareas con plazos; usted los revisa y guarda.",
     "keywords": "acta actas importar subir pdf word documento transcripcion transcripción teams ia ai leer reunion reunión acuerdos decisiones tareas plazos automaticamente automáticamente minutes",
     "steps": [
-      "Haga clic en la pestaña \"🗓️ Reuniones\".",
+      "Haga clic en \"Más\" y luego en el recuadro \"Reuniones\".",
       "Haga clic en \"📄 Importar acta (IA)\" (arriba, o dentro del orden del día de una reunión).",
       "Haga clic en \"📎 Elegir archivo (PDF, Word o foto)\" y elija el acta aprobada. También puede pegar el texto y hacer clic en \"🤖 Leer el texto pegado\".",
       "Espere hasta un minuto mientras se muestra \"La IA está leyendo el acta…\".",
@@ -204,7 +223,8 @@
     ],
     "tips": [
       "No se guarda nada hasta que haga clic en guardar. La IA solo copia lo que dice el acta; no añade ni valora nada.",
-      "Marque \"Marcar como DEMO (datos de ejemplo)\" si solo quiere probarlo."
+      "Marque \"Marcar como DEMO (datos de ejemplo)\" si solo quiere probarlo.",
+      "Más rápido: haga clic en \"+ Añadir\" y luego en \"Cámara\" o \"Elegir archivo\". Memoria reconoce el documento y abre este formulario ya rellenado."
     ]
   },
   "decision-new": {
@@ -212,7 +232,7 @@
     "summary": "El registro de decisiones: qué se decidió, quién, por qué, las alternativas consideradas y los votos.",
     "keywords": "decision decisión decisiones acuerdo acuerdos registrar votacion votación votos aprobado aprobada junta decidio decidió por que por qué motivo alternativas registro libro nueva",
     "steps": [
-      "Haga clic en la pestaña \"⚖️ Decisiones\".",
+      "Haga clic en \"Más\" y luego en el recuadro \"Decisiones\".",
       "Haga clic en \"+ Nueva decisión\".",
       "Escriba el \"Título\" y compruebe la \"Fecha de la decisión\".",
       "Elija \"Decidido por\" (por ejemplo \"Junta Directiva\" o \"Junta General\").",
@@ -223,7 +243,8 @@
     ],
     "tips": [
       "Las decisiones también se crean desde una reunión (\"⚖️ Registrar como decisión\") y desde actas importadas.",
-      "Use \"Buscar…\" arriba para encontrar decisiones antiguas por cualquier palabra."
+      "Use \"Buscar…\" arriba para encontrar decisiones antiguas por cualquier palabra.",
+      "Más rápido desde cualquier pantalla: haga clic en \"+ Añadir\" y luego en el recuadro \"Decisión\"."
     ]
   },
   "decision-link": {
@@ -233,7 +254,7 @@
     "steps": [
       "Licitación: abra \"🧾 Licitaciones y ofertas\", haga clic en \"Editar\" en la licitación, elija la decisión en \"Aprobado por la decisión\" y haga clic en \"Guardar\".",
       "Contrato: abra \"📑 Contratos\", haga clic en \"Editar\", elija la decisión en \"Aprobado por la decisión\" y haga clic en \"Guardar\".",
-      "Tarea: en \"✅ Seguimiento\", al crear o editar una tarea, elija la decisión en \"Acuerdo / decisión\".",
+      "Tarea: en \"Tareas\", al crear o editar una tarea, elija la decisión en \"Acuerdo / decisión\".",
       "En la tarjeta de la decisión verá entonces \"✅ Tareas de seguimiento\" con cuántas están cumplidas.",
       "Más adelante, haga clic en \"Editar\" en la decisión y rellene \"En retrospectiva: ¿qué resultado dio?\" y \"Revisado el\".",
       "Si la decisión fue reemplazada, cambie el \"Estado\" (por ejemplo \"Sustituida\") y explíquelo en \"Nota de estado\"."
@@ -245,7 +266,7 @@
     "summary": "Quién ocupa cada cargo y desde cuándo; dar acceso a Memoria a un nuevo miembro de la Junta.",
     "keywords": "miembro junta directiva mandato cargo presidente vicepresidente secretario nuevo miembro acceso dar acceso añadir anadir usuario elegido nombrado periodo",
     "steps": [
-      "Haga clic en la pestaña \"👥 Junta y mandatos\".",
+      "Haga clic en \"Más\" y luego en el recuadro \"Junta y mandatos\".",
       "Haga clic en \"+ Nuevo mandato\".",
       "Elija la \"Cuenta en Mi Hacienda\" de la persona (su nombre se rellena solo), o escriba el \"Nombre\".",
       "Elija el \"Cargo\" (por ejemplo \"Presidente\").",
@@ -263,7 +284,7 @@
     "keywords": "mandato fin terminar retirar quitar acceso dejar la junta dimision dimisión renuncia cese traspaso nueva junta saliente antiguo miembro revocar",
     "steps": [
       "Primero dé acceso a los nuevos miembros de la Junta (vea \"Registrar el mandato de un miembro de la Junta y darle acceso\").",
-      "Haga clic en la pestaña \"👥 Junta y mandatos\".",
+      "Haga clic en \"Más\" y luego en el recuadro \"Junta y mandatos\".",
       "En la tarjeta del miembro saliente haga clic en \"Editar\", rellene \"Fin real (renuncia, cese)\" si el mandato terminó antes de tiempo y haga clic en \"Guardar\".",
       "La tarjeta pasa a \"Mandatos anteriores\" y aparece un botón rojo \"Retirar acceso de Junta\".",
       "Haga clic en \"Retirar acceso de Junta\" y confirme. La persona sigue siendo propietaria en Mi Hacienda, pero ya no ve Memoria."
@@ -278,7 +299,7 @@
     "summary": "Resumen semanal, recordatorios de plazos e informe mensual por email.",
     "keywords": "email correo correo electronico electrónico recordatorios avisos notificaciones resumen semanal informe mensual activar desactivar darse de baja ejemplo prueba dejar de recibir",
     "steps": [
-      "Haga clic en la pestaña \"👥 Junta y mandatos\" y desplácese hasta abajo, a \"✉️ Recordatorios por email\".",
+      "Haga clic en \"Más\" y luego en el recuadro \"Junta y mandatos\" y desplácese hasta abajo, a \"✉️ Recordatorios por email\".",
       "Marque o desmarque \"Enviarme los recordatorios de Memoria por email\". El cambio se guarda al instante.",
       "Para ver cómo son los emails, haga clic en \"Enviarme ahora un resumen de prueba\" o \"Enviarme ahora el informe mensual\".",
       "Compruebe si ha recibido el mensaje en su bandeja de entrada."
@@ -293,7 +314,7 @@
     "summary": "Haga el seguimiento de siniestros y disputas: importes, estado y el siguiente paso con su plazo.",
     "keywords": "siniestro seguro seguros disputa reclamacion reclamación queja garantia garantía legal abogado expediente caso daños danos fuga filtracion filtración conflicto proveedor recuperar dinero siguiente paso",
     "steps": [
-      "Haga clic en la pestaña \"🛡️ Siniestros y disputas\".",
+      "Haga clic en \"Más\" y luego en el recuadro \"Siniestros y disputas\".",
       "Haga clic en \"+ Nuevo caso\".",
       "Elija el \"Tipo\" (por ejemplo \"Siniestro de seguro\") y escriba el \"Título\".",
       "En \"Otra parte\" escriba la aseguradora o la empresa. No escriba nunca el nombre de un propietario.",
@@ -310,7 +331,7 @@
     "summary": "Registre una empresa con la que trabaja la comunidad, incluida la verificación de conflicto de intereses.",
     "keywords": "proveedor proveedores nuevo añadir anadir empresa contratista compañia compañía conflicto de intereses verificacion verificación nif cif contacto telefono teléfono supplier",
     "steps": [
-      "Haga clic en la pestaña \"🏢 Proveedores\".",
+      "Haga clic en \"Más\" y luego en el recuadro \"Proveedores\".",
       "Haga clic en \"+ Nuevo proveedor\".",
       "Escriba el \"Nombre de la empresa\" y elija la \"Categoría\" (por ejemplo \"Piscinas\").",
       "Rellene \"NIF/CIF\", \"Persona de contacto\", \"Teléfono\" y \"Email\".",
@@ -319,7 +340,8 @@
     ],
     "tips": [
       "Los proveedores también se crean automáticamente cuando la IA lee una oferta, un contrato o una factura.",
-      "Un proveedor activo sin la verificación aparece en \"Requiere atención\"."
+      "Un proveedor activo sin la verificación aparece en \"Requiere atención\".",
+      "Más rápido desde cualquier pantalla: haga clic en \"+ Añadir\" y luego en el recuadro \"Proveedor\"."
     ]
   },
   "supplier-find": {
@@ -327,7 +349,7 @@
     "summary": "Busque y filtre la lista de proveedores, y vea sus valoraciones y decisiones.",
     "keywords": "buscar encontrar proveedor proveedores lista empresas piscina piscinas jardineria jardinería electricista fontanero filtrar categoria categoría contacto telefono teléfono quien quién es nuestro",
     "steps": [
-      "Haga clic en la pestaña \"🏢 Proveedores\".",
+      "Haga clic en \"Más\" y luego en el recuadro \"Proveedores\".",
       "Escriba un nombre o una palabra en \"Buscar…\", o elija una categoría en \"Categoría: Todos\" (por ejemplo \"Piscinas\").",
       "Use \"Estado: Todos\" para ver solo los proveedores \"Activo\".",
       "Haga clic en \"▸ Ver detalles\" en un proveedor para ver su NIF/CIF, notas, valoraciones y \"Decisiones relacionadas\"."
@@ -341,7 +363,7 @@
     "summary": "Asigne estrellas y un comentario, para que las futuras Juntas sepan cómo trabajó un proveedor.",
     "keywords": "valorar valoracion valoración estrellas opinion opinión evaluar proveedor rendimiento calidad comentario puntuacion puntuación rating",
     "steps": [
-      "Haga clic en la pestaña \"🏢 Proveedores\" y busque el proveedor.",
+      "Haga clic en \"Más\" y luego en el recuadro \"Proveedores\" y busque el proveedor.",
       "Haga clic en \"▸ Ver detalles\".",
       "En \"Valoraciones\", haga clic en \"+ Añadir valoración\".",
       "Elija las estrellas en \"Valoración\", escriba un \"Comentario\" y compruebe la \"Fecha\".",
@@ -354,7 +376,7 @@
     "summary": "Un registro por trabajo: reúna varias ofertas, compárelas y registre la elección.",
     "keywords": "licitacion licitación licitaciones concurso nuevo trabajo ofertas presupuesto presupuestos pedir ofertas solicitar comparar precios iniciar reunir piscina limpieza mantenimiento tender",
     "steps": [
-      "Haga clic en la pestaña \"🧾 Licitaciones y ofertas\".",
+      "Haga clic en \"Más\" y luego en el recuadro \"Licitaciones y ofertas\".",
       "Haga clic en \"+ Nueva licitación\".",
       "Escriba el \"Título\", por ejemplo \"Mantenimiento de piscinas 2027\", y una \"Descripción\" del trabajo.",
       "Si lo desea, escriba la \"Categoría\" y el \"Presupuesto aprobado\".",
@@ -370,7 +392,7 @@
     "summary": "Suba hasta 5 ofertas en PDF o foto; la IA lee el proveedor, el precio, el IVA y las condiciones; usted revisa y guarda.",
     "keywords": "añadir anadir oferta ofertas subir pdf foto presupuesto presupuestos ia ai leer escanear proveedor precio iva condiciones nueva quote",
     "steps": [
-      "Haga clic en la pestaña \"🧾 Licitaciones y ofertas\" y busque la licitación.",
+      "Haga clic en \"Más\" y luego en el recuadro \"Licitaciones y ofertas\" y busque la licitación.",
       "Haga clic en \"▸ Ver detalles\".",
       "Haga clic en \"🤖 Subir ofertas (la IA las lee)\" y elija hasta 5 archivos (PDF o foto).",
       "Espere 10–20 segundos mientras la IA los lee.",
@@ -388,7 +410,7 @@
     "summary": "Dónde están las ofertas, cómo verlas una al lado de otra y abrir los PDF originales.",
     "keywords": "buscar encontrar ver todas ofertas presupuesto presupuestos precios piscina limpieza mantenimiento donde dónde estan están lista licitacion licitación comparar quotes offers",
     "steps": [
-      "Haga clic en la pestaña \"🧾 Licitaciones y ofertas\".",
+      "Haga clic en \"Más\" y luego en el recuadro \"Licitaciones y ofertas\".",
       "En \"Buscar…\" escriba una palabra del trabajo, por ejemplo \"piscina\".",
       "Haga clic en \"▸ Ver detalles\" en la licitación. La tabla \"Ofertas\" enumera todas las ofertas, de la más barata a la más cara, con las etiquetas \"la más baja\" y \"supera el presupuesto\".",
       "Haga clic en \"📄 PDF\" junto a una oferta para abrir el documento original.",
@@ -405,7 +427,7 @@
     "summary": "Con dos o más ofertas, la IA compara los precios anuales, los riesgos, la información que falta y el procedimiento. Nunca elige.",
     "keywords": "analisis análisis analizar comparar ofertas cual cuál es mas más barata barato mejor oferta comparacion comparación ia ai evaluar riesgos preguntas proveedores precio anual",
     "steps": [
-      "Haga clic en la pestaña \"🧾 Licitaciones y ofertas\", busque la licitación y haga clic en \"▸ Ver detalles\".",
+      "Haga clic en \"Más\" y luego en el recuadro \"Licitaciones y ofertas\", busque la licitación y haga clic en \"▸ Ver detalles\".",
       "Revise la tabla \"Ofertas\". Aparece un aviso si algunos precios incluyen IVA y otros no.",
       "En el recuadro \"🔎 Análisis de ofertas (IA)\", haga clic en \"Analizar las ofertas (IA)\".",
       "Espere 20–40 segundos.",
@@ -423,7 +445,7 @@
     "keywords": "elegir ganador seleccionar proveedor adjudicar adjudicada adjudicacion adjudicación decidido motivo por que por qué elegido cerrar licitacion licitación seleccion selección",
     "steps": [
       "Primero registre la decisión de la Junta en \"⚖️ Decisiones\".",
-      "Haga clic en la pestaña \"🧾 Licitaciones y ofertas\", busque la licitación y haga clic en \"▸ Ver detalles\".",
+      "Haga clic en \"Más\" y luego en el recuadro \"Licitaciones y ofertas\", busque la licitación y haga clic en \"▸ Ver detalles\".",
       "En la tabla \"Ofertas\", haga clic en \"Elegir esta\" en la oferta elegida.",
       "Una ventana pregunta \"¿Por qué se elige este proveedor?\". Escriba el motivo y haga clic en Aceptar.",
       "La licitación pasa a \"Adjudicada\".",
@@ -439,7 +461,7 @@
     "summary": "Registre un contrato con fechas, renovación automática y plazo de preaviso; Memoria le avisa antes de que venza el preaviso.",
     "keywords": "contrato contratos nuevo añadir anadir subir pdf acuerdo contrato de servicio renovacion renovación automatica automática preaviso plazo fecha fin vencimiento proveedor ia ai leer",
     "steps": [
-      "Haga clic en la pestaña \"📑 Contratos\".",
+      "Haga clic en \"Más\" y luego en el recuadro \"Contratos\".",
       "Con el PDF: haga clic en \"🤖 Subir contrato (lo lee la IA)\" y elija el archivo. Espere hasta un minuto; el formulario se abre ya rellenado.",
       "Sin el PDF: haga clic en \"+ Nuevo contrato\".",
       "Compruebe o rellene \"Proveedor\", \"Objeto\", \"Inicio\" y \"Fin\".",
@@ -448,7 +470,8 @@
       "Haga clic en \"Guardar\". Si la IA leyó un archivo, el archivo se adjunta al contrato."
     ],
     "tips": [
-      "Si el proveedor aún no está en Memoria, haga clic en \"+ Crear proveedor\" en el recuadro verde."
+      "Si el proveedor aún no está en Memoria, haga clic en \"+ Crear proveedor\" en el recuadro verde.",
+      "Más rápido: haga clic en \"+ Añadir\" y luego en \"Cámara\" o \"Elegir archivo\". Memoria reconoce el documento y abre este formulario ya rellenado."
     ]
   },
   "contract-notice": {
@@ -456,7 +479,7 @@
     "summary": "Memoria calcula el último día para cancelar un contrato que se renueva automáticamente, y se lo recuerda.",
     "keywords": "preaviso preavisar cancelar rescindir resolver dar de baja contrato renovacion renovación plazo ultimo último dia día fin contrato vence vencimiento renovacion automatica automática",
     "steps": [
-      "Haga clic en la pestaña \"📑 Contratos\".",
+      "Haga clic en \"Más\" y luego en el recuadro \"Contratos\".",
       "Los contratos que se renuevan solos muestran \"↻ Renovación automática\".",
       "Cuando faltan menos de 60 días para el plazo, la tarjeta muestra en rojo \"Preavisar antes del\" con la fecha.",
       "Las mismas fechas aparecen en \"📅 Calendario\" (\"Último día para preaviso\") y en \"Requiere atención\" en Hoy.",
@@ -471,7 +494,7 @@
     "summary": "Suba la lista en Excel, CSV o PDF del administrador; Memoria asigna proveedores y categorías; usted revisa e importa.",
     "keywords": "importar facturas administrador exportacion exportación excel csv xlsx pdf lista mensual subir cargar gastos cuentas contabilidad invoices",
     "steps": [
-      "Haga clic en la pestaña \"💶 Facturas\".",
+      "Haga clic en \"Más\" y luego en el recuadro \"Facturas\".",
       "Haga clic en \"📥 Importar del administrador\".",
       "Haga clic en \"Elegir archivo\" y elija el archivo del administrador (Excel, CSV, PDF o foto). También puede pegar la tabla y hacer clic en \"Leer el texto pegado\".",
       "Para Excel o CSV: compruebe qué columna es la fecha, el proveedor, el número de factura y el total, mire la \"Vista previa\" y haga clic en \"Continuar\".",
@@ -489,21 +512,23 @@
     "summary": "La IA lee una sola factura y rellena el formulario; usted revisa y guarda.",
     "keywords": "factura facturas nueva añadir anadir una sola foto pdf escanear recibo ticket ia ai leer manual invoice",
     "steps": [
-      "Haga clic en la pestaña \"💶 Facturas\".",
+      "Haga clic en \"Más\" y luego en el recuadro \"Facturas\".",
       "Haga clic en \"🤖 Factura desde foto o PDF\" y elija el archivo.",
       "Espere hasta un minuto; el formulario \"Nueva factura\" se abre ya rellenado.",
       "Compruebe todos los campos: proveedor, \"Nº factura\", \"Fecha factura\", importes, \"Categoría\" y \"Pagado con\".",
       "Haga clic en \"Guardar\". El archivo se adjunta a la factura.",
       "Sin archivo: haga clic en \"+ Nueva factura\" y escriba los datos; solo el \"Total\" es obligatorio."
     ],
-    "tips": []
+    "tips": [
+      "Más rápido: haga clic en \"+ Añadir\" y luego en \"Cámara\" o \"Elegir archivo\". Memoria reconoce el documento y abre este formulario ya rellenado."
+    ]
   },
   "invoice-urgent": {
     "title": "Gasto urgente no presupuestado y su ratificación",
     "summary": "Marque un gasto urgente autorizado por el Presidente y el Administrador, y registre cuándo lo ratificó la Junta.",
     "keywords": "urgente urgencia emergencia reparacion reparación gasto no presupuestado ratificar ratificacion ratificación articulo artículo 30 presidente administrador aprobar despues después",
     "steps": [
-      "Haga clic en la pestaña \"💶 Facturas\" y busque la factura.",
+      "Haga clic en \"Más\" y luego en el recuadro \"Facturas\" y busque la factura.",
       "Haga clic en \"Editar\" y marque \"Gasto urgente no presupuestado\".",
       "Explíquelo en \"Motivo de la urgencia\" y haga clic en \"Guardar\". La factura muestra \"Urgente · Pendiente de ratificar\" y se propone para el orden del día de la próxima reunión.",
       "Después de que la Junta lo ratifique (registre la decisión), haga clic de nuevo en \"Editar\" en la factura.",
@@ -518,7 +543,7 @@
     "summary": "Filtre las facturas por año, categoría, proveedor o estado de pago; se muestra el total de la lista.",
     "keywords": "buscar encontrar facturas filtrar año ano categoria categoría proveedor pagada pagadas pendiente pendientes total cuanto cuánto hemos gastado coste gasto gastos",
     "steps": [
-      "Haga clic en la pestaña \"💶 Facturas\".",
+      "Haga clic en \"Más\" y luego en el recuadro \"Facturas\".",
       "Escriba un proveedor, un número o una palabra en \"Buscar…\".",
       "Use \"Año: Todos\", \"Categoría: Todos\", \"Estado de pago: Todos\" y \"Pagado con: Todos\" para acotar la lista.",
       "Encima de la lista, \"Total de las facturas mostradas\" indica la suma.",
@@ -551,7 +576,7 @@
     "summary": "Introduzca el presupuesto aprobado y sus partidas; Memoria las compara con las facturas.",
     "keywords": "presupuesto presupuestos anual aprobado categoria categoría partidas previsto real superado gasto gastos prevision previsión ritmo budget",
     "steps": [
-      "Haga clic en la pestaña \"💰 Presupuesto y reserva\" y elija el \"Año\".",
+      "Haga clic en \"Más\" y luego en el recuadro \"Presupuesto y reserva\" y elija el \"Año\".",
       "Haga clic en \"+ Registrar el presupuesto\".",
       "Rellene \"Nombre\", \"Total aprobado (EUR)\", \"Aprobado el\" y \"Aprobado por la decisión\" y haga clic en \"Guardar\".",
       "Para cada categoría: elíjala en \"Añadir categoría…\", escriba el importe y haga clic en \"+ Añadir\".",
@@ -567,7 +592,7 @@
     "summary": "Registre el saldo inicial y los movimientos; Memoria compara el saldo con el mínimo legal.",
     "keywords": "fondo de reserva reserva saldo minimo mínimo legal 10 por ciento porcentaje aportacion aportación disposicion disposición retirada saldo inicial intereses",
     "steps": [
-      "Haga clic en la pestaña \"💰 Presupuesto y reserva\" y desplácese hasta \"🏦 Fondo de reserva\".",
+      "Haga clic en \"Más\" y luego en el recuadro \"Presupuesto y reserva\" y desplácese hasta \"🏦 Fondo de reserva\".",
       "Haga clic en \"+ Añadir movimiento\".",
       "Para empezar, elija \"Tipo\" = \"Saldo inicial\", la \"Fecha\" y el \"Importe (EUR)\" facilitado por el administrador. Haga clic en \"Guardar\".",
       "Más adelante, añada movimientos de \"Aportación\", \"Intereses\" o \"Disposición\" que no tengan factura.",
@@ -581,7 +606,7 @@
     "summary": "Con un clic: lo ocurrido desde la última reunión – acuerdos, tareas, facturas y pagos, presupuesto, nuevos proveedores, licitaciones, contratos, siniestros y lo que viene.",
     "keywords": "informe reunion junta preparar resumen mes pasado desde la ultima reunion mensual que paso orden del dia documentacion facturas pagadas presupuesto nuevos proveedores acuerdos imprimir pdf correo",
     "steps": [
-      "Pulse la pestaña \"🗒️ Informe para la reunión\" (grupo \"Informes\").",
+      "Pulse \"Más\" y luego el recuadro \"Informe para la reunión\".",
       "Memoria elige el periodo desde la última reunión de la Junta. También puede pulsar \"Mes pasado\" o \"Últimos 30 días\", o indicar \"Desde\" y \"Hasta\".",
       "Lea el informe: arriba las cifras clave y después 1. Acuerdos, 2. Seguimiento de tareas, 3. Facturas y pagos, 4. Presupuesto y fondo de reserva, 5. Nuevos proveedores, 6. Licitaciones y ofertas, 7. Contratos, 8. Siniestros y disputas, 9. Reuniones y próximos pasos.",
       "Pulse \"🖨 Imprimir / PDF\" para imprimirlo o guardarlo en PDF para la reunión.",
@@ -599,7 +624,7 @@
     "summary": "Qué empresas trabajaron para nosotros, sus contratos, si se compararon ofertas, por qué se eligió cada una y qué falta.",
     "keywords": "resumen informe categoria categoría periodo jardineria jardinería piscinas historial empresas contratos ofertas comparadas por que por qué elegido informacion información que falta imprimir csv overview",
     "steps": [
-      "Haga clic en la pestaña \"📊 Resumen\".",
+      "Haga clic en \"Más\" y luego en el recuadro \"Resumen\".",
       "Elija la \"Categoría\" (por ejemplo \"Piscinas\").",
       "Indique \"Desde\" y \"Hasta\". El informe se actualiza al instante.",
       "Lea las tarjetas: cada contrato con su duración, importe, número de ofertas y \"Motivo de la elección\".",
@@ -613,7 +638,7 @@
     "summary": "Un solo documento con todo lo que una nueva Junta necesita desde el primer día.",
     "keywords": "traspaso dossier nueva junta nuevo presidente relevo transicion transición resumen documento imprimir pdf continuidad handover",
     "steps": [
-      "Haga clic en \"📦 Preparar dossier de traspaso\" en Hoy, o en la pestaña \"📦 Dossier de traspaso\".",
+      "Haga clic en \"Más\" y luego en el recuadro \"Dossier de traspaso\" (en el ordenador también \"📦 Preparar dossier de traspaso\" en Hoy).",
       "Espere un momento mientras se prepara.",
       "Haga clic en \"🖨 Imprimir / PDF\" y elija una impresora o \"Guardar como PDF\".",
       "La sección 10 enumera lo que debe entregarse fuera del sistema (llaves, firmas bancarias, documentos originales)."
@@ -625,7 +650,7 @@
     "summary": "Cada cambio en Memoria se registra automáticamente y no se puede editar ni eliminar.",
     "keywords": "actividad registro historial quien quién cambio cambió que qué auditoria auditoría eliminado borrado editado modificado cuando cuándo cambios log",
     "steps": [
-      "Haga clic en la pestaña \"🕒 Actividad\".",
+      "Haga clic en \"Más\" y luego en el recuadro \"Actividad\".",
       "Los cambios se agrupan por día: hora, nombre y qué se añadió, actualizó o eliminó.",
       "En las actualizaciones, \"Cambios:\" enumera los campos.",
       "Haga clic en \"Cargar anteriores\" abajo para ver cambios más antiguos."
@@ -637,7 +662,7 @@
     "summary": "Visitas, días, tiempo, registros creados o modificados y consultas a la IA por miembro de la Junta, en cualquier periodo, y todo en Excel.",
     "keywords": "uso estadisticas quien trabajo cuanto tiempo horas visitas accesos actividad por persona miembro prueba evaluacion informe exportar excel registro quien hizo registros",
     "steps": [
-      "Pulse la pestaña \"📈 Uso\" (grupo \"Informes\").",
+      "Pulse \"Más\" y luego el recuadro \"Uso\".",
       "Elija el periodo: \"Prueba oct–dic 2026\", \"Este mes\", \"Últimos 30 días\", \"Desde el inicio\", o indique \"Desde\" y \"Hasta\".",
       "La tabla muestra para cada miembro de la Junta: \"Visitas\", \"Días de uso\", \"Tiempo (h:mm)\", registros \"Creados\", \"Modificados\" y \"Eliminados\", \"Consultas IA\" y la \"Última visita\". La última fila es el total.",
       "Pulse \"⬇ Excel: resumen, visitas y todos los cambios\" para descargar todo lo de ese periodo.",
@@ -654,7 +679,7 @@
     "summary": "Un ZIP con todos los registros en Excel y todos los documentos adjuntos, independiente de la aplicación.",
     "keywords": "exportar descargar copia de seguridad backup copia zip excel todos los datos documentos archivo guardar todo",
     "steps": [
-      "Haga clic en la pestaña \"💾 Exportar\".",
+      "Haga clic en \"Más\" y luego en el recuadro \"Exportar\".",
       "Haga clic en \"💾 Descargar todo (ZIP)\".",
       "Espere mientras se prepara; con muchos documentos puede tardar unos minutos.",
       "Guarde el ZIP en un lugar seguro, por ejemplo en la unidad propia de la comunidad."

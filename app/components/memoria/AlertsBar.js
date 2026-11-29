@@ -15,8 +15,9 @@ import { supplierPriceChanges, categoryYearOnYear } from '../../../lib/memoriaTr
 const CONTRACT_WINDOW_DAYS = 90;
 const NOTICE_WINDOW_DAYS = 60;
 
-export default function AlertsBar({ lang, refreshKey, onOpenTab }) {
+export default function AlertsBar({ lang, refreshKey, onOpenTab, limit = 12 }) {
   const [alerts, setAlerts] = useState(null);
+  const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -181,22 +182,29 @@ export default function AlertsBar({ lang, refreshKey, onOpenTab }) {
 
   return (
     <div className="card p-4 mb-6">
-      <p className="text-sm font-semibold text-harbor mb-2">🔔 {mt(lang, 'alertsTitle')}</p>
+      <div className="flex items-center justify-between gap-2 mb-2">
+        <p className="text-sm font-semibold text-harbor">🔔 {mt(lang, 'alertsTitle')}</p>
+        {alerts.length > limit && (
+          <button type="button" className="text-sm font-semibold text-harbor hover:underline min-h-[32px]" onClick={() => setShowAll((v) => !v)}>
+            {showAll ? mt(lang, 'alertsShowLess') : mt(lang, 'alertsSeeAll', { n: alerts.length })}
+          </button>
+        )}
+      </div>
       {alerts.length === 0 ? (
         <p className="text-sm text-ink/60">{mt(lang, 'alertsNone')}</p>
       ) : (
         <>
           <ul className="space-y-1">
-            {alerts.slice(0, 12).map((a) => (
+            {alerts.slice(0, showAll ? alerts.length : limit).map((a) => (
               <li key={a.key}>
-                <button className="flex items-start gap-2 text-sm text-ink text-left hover:text-harbor" onClick={() => onOpenTab?.(a.tab)}>
+                <button className="flex items-start gap-2 text-sm text-ink text-left hover:text-harbor py-1 sm:py-0" onClick={() => onOpenTab?.(a.tab)}>
                   <span className={`mt-1.5 w-2 h-2 rounded-full flex-shrink-0 ${dot[a.tone] || dot.neutral}`} />
                   <span>{a.text}</span>
                 </button>
               </li>
             ))}
           </ul>
-          {alerts.length > 12 && <p className="text-xs text-ink/50 mt-1">+{alerts.length - 12}</p>}
+
           <p className="text-xs text-ink/40 italic mt-3">{mt(lang, 'alertsFactsOnly')}</p>
         </>
       )}

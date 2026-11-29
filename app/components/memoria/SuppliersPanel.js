@@ -42,7 +42,7 @@ function friendlyError(lang, error) {
   return mt(lang, 'saveError', { error: error?.message || '' });
 }
 
-export default function SuppliersPanel({ lang, onChanged }) {
+export default function SuppliersPanel({ lang, onChanged, start = null }) {
   const [suppliers, setSuppliers] = useState([]);
   const [ratings, setRatings] = useState([]);
   const [decisions, setDecisions] = useState([]);
@@ -127,6 +127,11 @@ export default function SuppliersPanel({ lang, onChanged }) {
       ...supplierSheets(lang, visible, { ratingsBySupplier }),
     ]);
   }
+
+  // Otvorené z „Pridať“: rovno nový formulár.
+  useEffect(() => {
+    if (start?.kind === 'new') openNew();
+  }, [start?.at]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function openNew() {
     setForm(EMPTY_FORM);

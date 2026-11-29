@@ -18,7 +18,7 @@ function safeName(name) {
 
 const ACCEPT = 'application/pdf,image/jpeg,image/png,image/webp,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,.docx,.txt';
 
-export default function MinutesImport({ lang, meetings, presetMeetingId, onClose, onSaved }) {
+export default function MinutesImport({ lang, meetings, presetMeetingId, initialFile = null, onClose, onSaved }) {
   const input = useRef(null);
   const box = useRef(null);
   const [stage, setStage] = useState('pick'); // pick | reading | review | saving | done
@@ -59,11 +59,20 @@ export default function MinutesImport({ lang, meetings, presetMeetingId, onClose
     return (t.data || []).some((r) => r.is_demo);
   }
 
-  async function read({ fileObj, text }) {
+  // Súbor už nahratý cez „Pridať“ (AI ho rozpoznala ako zápisnicu): rovno ho prečítať.
+  useEffect(() => {
+    if (initialFile?.path) read({ uploaded: initialFile });
+  }, [initialFile?.path]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  async function read({ fileObj, text, uploaded }) {
     setError('');
     try {
       let body;
-      if (fileObj) {
+      if (uploaded) {
+        setStage('reading');
+        setFile({ path: uploaded.path, name: uploaded.name });
+        body = { path: uploaded.path, lang };
+      } else if (fileObj) {
         if (fileObj.size > MINUTES_MAX_BYTES) return setError(mt(lang, 'fileTooLargeMb', { mb: 15 }));
         if (!/\.(pdf|png|jpe?g|webp|docx|txt)$/i.test(fileObj.name)) return setError(mt(lang, 'importUnsupported'));
         setStage('reading');

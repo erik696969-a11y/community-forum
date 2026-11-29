@@ -41,7 +41,7 @@ function toForm(c) {
   return form;
 }
 
-export default function CasesPanel({ lang, onChanged }) {
+export default function CasesPanel({ lang, onChanged, start = null }) {
   const [cases, setCases] = useState([]);
   const [updates, setUpdates] = useState([]);
   const [suppliers, setSuppliers] = useState([]);
@@ -56,6 +56,14 @@ export default function CasesPanel({ lang, onChanged }) {
   const [noteDraft, setNoteDraft] = useState({});
 
   const today = todayIso();
+
+  // Otvorené z „Pridať“: rovno nový prípad.
+  useEffect(() => {
+    if (start?.kind === 'new') {
+      setForm({ ...EMPTY_FORM, opened_on: today });
+      setEditingId('new');
+    }
+  }, [start?.at]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function load() {
     const [cRes, uRes, sRes, dRes] = await Promise.all([

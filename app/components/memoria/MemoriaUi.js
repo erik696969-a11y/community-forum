@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 // Drobné spoločné prvky pre obrazovky Memorie.
 
@@ -89,6 +89,35 @@ export function StatTile({ label, value, tone = 'neutral', active, onClick }) {
       <p className="text-xs text-ink/60">{label}</p>
     </Tag>
   );
+}
+
+// Veľká dlaždica na úvodnej obrazovke: číslo, názov a jeden riadok kontextu.
+export function KpiTile({ value, label, sub, tone = 'neutral', onClick }) {
+  const tones = { neutral: 'text-harbor', red: 'text-red-700', ochre: 'text-ochre', green: 'text-sea' };
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="card p-4 text-left flex flex-col gap-1 min-h-[6.5rem] hover:border-ochre cursor-pointer"
+    >
+      <span className={`font-display text-3xl leading-none ${tones[tone] || tones.neutral}`}>{value}</span>
+      <span className="text-sm font-semibold text-ink">{label}</span>
+      {sub && <span className="text-xs text-ink/60">{sub}</span>}
+    </button>
+  );
+}
+
+// Je obrazovka úzka ako telefón? (rovnaká hranica ako Tailwind „sm“ = 640 px)
+export function useIsPhone() {
+  const [phone, setPhone] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 639px)');
+    const update = () => setPhone(mq.matches);
+    update();
+    mq.addEventListener?.('change', update);
+    return () => mq.removeEventListener?.('change', update);
+  }, []);
+  return phone;
 }
 
 // Stiahne práve zobrazený (vyfiltrovaný) zoznam ako Excel.

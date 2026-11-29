@@ -13,6 +13,43 @@ function safeName(name) {
   return String(name || 'file').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9._-]+/g, '_').slice(-80);
 }
 
+// Nahraje súbor do súkromného bucketu (priečinok inbox/) a vráti cestu.
+export async function uploadToInbox(file) {
+  const path = `inbox/${crypto.randomUUID()}/${safeName(file.name)}`;
+  const up = await supabase.storage.from('memoria').upload(path, file, { contentType: file.type || undefined });
+  if (up.error) throw new Error(up.error.message);
+  return path;
+}
+
+async function postJson(url, body) {
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token || ''}` },
+    body: JSON.stringify(body),
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(json.error || res.statusText);
+  return json;
+}
+
+// AI rozpozná druh dokumentu: contract | invoice | quote | minutes | other.
+export async function classifyUploadedDocument({ path, lang }) {
+  const json = await postJson('/api/memoria/extract-document', { kind: 'classify', path, lang });
+  return json.data?.document_type || 'other';
+}
+
+// AI prečíta nahratú zmluvu alebo faktúru; vráti objekt pre onRead/applyRead.
+export async function readUploadedDocument({ kind, path, file, lang }) {
+  const json = await postJson('/api/memoria/extract-document', { kind, path, lang });
+  const { data: sups } = await supabase.from('memoria_suppliers').select('id, name, tax_id, is_demo');
+  const m = matchSupplier({ supplier_name: json.data?.supplier_name, supplier_tax_id: json.data?.tax_id }, sups || []);
+  const demoMode = (sups || []).some((s) => s.is_demo);
+  return { data: json.data || {}, file: { path, name: file.name, type: file.type }, supplierId: m?.supplier.id || '', demoMode };
+}
+
 // onRead({ data, file: { path, name, type }, supplierId })
 export default function DocumentReader({ lang, kind, label, onRead }) {
   const input = useRef(null);
@@ -26,24 +63,9 @@ export default function DocumentReader({ lang, kind, label, onRead }) {
     if (!/\.(pdf|png|jpe?g|webp)$/i.test(file.name)) return setError(mt(lang, 'importUnsupported'));
     try {
       setBusy(mt(lang, 'uploading'));
-      const path = `inbox/${crypto.randomUUID()}/${safeName(file.name)}`;
-      const up = await supabase.storage.from('memoria').upload(path, file, { contentType: file.type || undefined });
-      if (up.error) throw new Error(up.error.message);
+      const path = await uploadToInbox(file);
       setBusy(mt(lang, 'importAiReading'));
-      const {
-        data: { session },
-      } = await supabase.auth.getSession();
-      const res = await fetch('/api/memoria/extract-document', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token || ''}` },
-        body: JSON.stringify({ kind, path, lang }),
-      });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(json.error || res.statusText);
-      const { data: sups } = await supabase.from('memoria_suppliers').select('id, name, tax_id, is_demo');
-      const m = matchSupplier({ supplier_name: json.data?.supplier_name, supplier_tax_id: json.data?.tax_id }, sups || []);
-      const demoMode = (sups || []).some((s) => s.is_demo);
-      onRead({ data: json.data || {}, file: { path, name: file.name, type: file.type }, supplierId: m?.supplier.id || '', demoMode });
+      onRead(await readUploadedDocument({ kind, path, file, lang }));
     } catch (e) {
       setError(mt(lang, 'saveError', { error: e.message }));
     } finally {

@@ -54,7 +54,7 @@ function friendlyError(lang, error) {
   return mt(lang, 'saveError', { error: error?.message || '' });
 }
 
-export default function InvoicesPanel({ lang, onChanged }) {
+export default function InvoicesPanel({ lang, onChanged, start = null }) {
   const [invoices, setInvoices] = useState([]);
   const [suppliers, setSuppliers] = useState([]);
   const [contracts, setContracts] = useState([]);
@@ -161,6 +161,12 @@ export default function InvoicesPanel({ lang, onChanged }) {
       ...invoiceSheets(lang, visible, { supplierById, contractById, tenderTitle, decisionById }),
     ]);
   }
+
+  // Otvorené z „Pridať“: nový formulár, prípadne predvyplnený z dokumentu, ktorý prečítala AI.
+  useEffect(() => {
+    if (start?.kind === 'new') openNew();
+    if (start?.kind === 'read' && start.read) applyRead(start.read);
+  }, [start?.at]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function openNew() {
     const today = todayIso();

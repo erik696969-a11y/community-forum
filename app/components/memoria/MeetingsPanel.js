@@ -83,7 +83,7 @@ export function meetingChecks(m, lang) {
   return out;
 }
 
-export default function MeetingsPanel({ lang, onChanged }) {
+export default function MeetingsPanel({ lang, onChanged, start = null }) {
   const [meetings, setMeetings] = useState([]);
   const [items, setItems] = useState({});
   const [loadingData, setLoadingData] = useState(true);
@@ -143,6 +143,12 @@ export default function MeetingsPanel({ lang, onChanged }) {
     const rest = meetings.filter((m) => m.status !== 'planned');
     return [...planned, ...rest];
   }, [meetings]);
+
+  // Otvorené z „Pridať“: nové zasadnutie, alebo spracovanie zápisnice, ktorú AI rozpoznala.
+  useEffect(() => {
+    if (start?.kind === 'new') openNew();
+    if (start?.kind === 'minutes') setImportFor('any');
+  }, [start?.at]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function openNew() {
     setForm({ ...EMPTY_FORM, meeting_on: addDaysIso(todayIso(), 14) });
@@ -463,6 +469,7 @@ export default function MeetingsPanel({ lang, onChanged }) {
             lang={lang}
             meetings={meetings}
             presetMeetingId={importFor === 'any' ? null : importFor}
+            initialFile={importFor === 'any' && start?.kind === 'minutes' ? start.file : null}
             onClose={() => setImportFor(null)}
             onSaved={async (id) => {
               await load();

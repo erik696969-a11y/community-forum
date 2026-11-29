@@ -1,7 +1,8 @@
 // Memoria — AI prečíta jednu zmluvu alebo jednu faktúru (PDF / foto) a vráti návrh údajov.
 // Nič neukladá: údaje sa predvyplnia do formulára, člen boardu ich skontroluje a uloží.
 //
-// Vstup:  { kind: 'contract' | 'invoice', path: 'inbox/<uuid>/<file>', lang }
+// Vstup:  { kind: 'contract' | 'invoice' | 'classify', path: 'inbox/<uuid>/<file>', lang }
+// 'classify' iba rozpozná druh dokumentu (pre univerzálne „Pridať“), lacným modelom.
 // Výstup: { data }
 
 import { getAuthedProfile } from '../../../../lib/serverAuth';
@@ -9,6 +10,7 @@ import { getAuthedProfile } from '../../../../lib/serverAuth';
 export const maxDuration = 60;
 
 const MODELS = ['claude-sonnet-5', 'claude-haiku-4-5-20251001'];
+const CLASSIFY_MODELS = ['claude-haiku-4-5-20251001', 'claude-sonnet-5'];
 const MAX_BYTES = 10 * 1024 * 1024;
 const DAILY_LIMIT = 100;
 const LANG_NAMES = { en: 'English', es: 'Spanish', fr: 'French', de: 'German' };
@@ -23,6 +25,22 @@ const COMMON = {
 };
 
 const TOOLS = {
+  classify: {
+    name: 'record_document_type',
+    description: 'Say what kind of document this is.',
+    input_schema: {
+      type: 'object',
+      properties: {
+        document_type: {
+          type: 'string',
+          enum: ['contract', 'invoice', 'quote', 'minutes', 'other'],
+          description:
+            'contract = signed or draft service/maintenance contract; invoice = supplier invoice or receipt (factura); quote = offer or estimate not yet accepted (presupuesto, oferta); minutes = minutes of a board or general meeting (acta); other = anything else.',
+        },
+      },
+      required: ['document_type'],
+    },
+  },
   contract: {
     name: 'record_contract',
     description: 'Record the facts of one service contract. Use null for anything not stated. Never guess.',
@@ -126,20 +144,20 @@ export async function POST(request) {
     ].join(' ');
 
     let json = null;
-    for (const model of MODELS) {
+    for (const model of kind === 'classify' ? CLASSIFY_MODELS : MODELS) {
       const res = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
         body: JSON.stringify({
           model,
-          max_tokens: 2500,
+          max_tokens: kind === 'classify' ? 200 : 2500,
           system,
           tools: [tool],
           tool_choice: { type: 'tool', name: tool.name },
           messages: [
             {
               role: 'user',
-              content: [mediaType === 'application/pdf' ? { type: 'document', source } : { type: 'image', source }, { type: 'text', text: `Read this ${kind}.` }],
+              content: [mediaType === 'application/pdf' ? { type: 'document', source } : { type: 'image', source }, { type: 'text', text: kind === 'classify' ? 'What kind of document is this?' : `Read this ${kind}.` }],
             },
           ],
         }),
