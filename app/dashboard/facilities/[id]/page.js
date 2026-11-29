@@ -196,6 +196,20 @@ export default function FacilityDetailPage() {
           <h2 className="font-display text-lg text-harbor">
             {editingId ? t(lang, 'editBookingTitle') : t(lang, 'bookThisFacility')}
           </h2>
+          {(() => {
+            // Who the booking is for: the logged-in owner for a new booking,
+            // the original booker when a booking is being edited (a board
+            // member may edit someone else's booking).
+            const editingBooking = editingId ? bookings.find((x) => x.id === editingId) : null;
+            const who = editingBooking?.booker || profile;
+            return (
+              <p className="text-sm text-ink/80 bg-sand/40 rounded-lg px-3 py-2">
+                {t(lang, 'bookedByLabel')}:{' '}
+                <span className="font-semibold text-harbor">{who?.full_name || '—'}</span>
+                {who?.apartment_number ? ` · ${who.apartment_number}` : ''}
+              </p>
+            );
+          })()}
           <div>
             <label className="block text-sm font-semibold text-harbor mb-1">{t(lang, 'bookingDateLabel')}</label>
             <div className="date-time-field-wrapper">
