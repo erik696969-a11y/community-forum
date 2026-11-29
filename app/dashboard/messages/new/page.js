@@ -129,6 +129,10 @@ function NewMessageForm() {
           p_content: content,
         });
         if (err) throw err;
+        if (count === -1) {
+          setInfo(t(lang, 'msgApartmentOwn'));
+          return;
+        }
         if (!count) {
           setInfo(t(lang, 'msgApartmentNobody'));
           return;
