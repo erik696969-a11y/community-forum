@@ -255,10 +255,12 @@ export default function FacilityDetailPage() {
                       {formatFacilityTime(b.starts_at, lang)}–
                       {formatFacilityTime(b.ends_at, lang)}
                     </p>
-                    <p className="text-xs text-ink/50">
-                      {t(lang, 'bookedByLabel')}: {b.booker?.full_name}
-                      {b.notes && ` · ${b.notes}`}
+                    <p className="text-sm text-ink/80">
+                      {t(lang, 'bookedByLabel')}:{' '}
+                      <span className="font-semibold text-harbor">{b.booker?.full_name || '—'}</span>
+                      {b.booker?.apartment_number ? ` · ${b.booker.apartment_number}` : ''}
                     </p>
+                    {b.notes && <p className="text-xs text-ink/50">{b.notes}</p>}
                   </div>
                   {canCancel && (
                     <div className="flex gap-3 shrink-0">
