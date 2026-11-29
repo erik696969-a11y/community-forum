@@ -123,8 +123,16 @@ export default function DirectoryPage() {
                     <AuthorBadges badges={m.badges} />
                     {m.role === 'board' && <span className="ml-1 text-xs text-ochre font-semibold">({t(lang, 'board')})</span>}
                   </p>
-                  <span className="text-sm">
-                    {(m.spoken_languages || []).map((l) => LANG_FLAGS[l]).join(' ')}
+                  <span className="flex items-center gap-3">
+                    <span className="text-sm">{(m.spoken_languages || []).map((l) => LANG_FLAGS[l]).join(' ')}</span>
+                    {m.id !== session?.user?.id && (
+                      <Link
+                        href={`/dashboard/messages/new?to=${m.id}&name=${encodeURIComponent(m.full_name || '')}`}
+                        className="btn-secondary text-xs whitespace-nowrap"
+                      >
+                        {t(lang, 'msgWriteTo')}
+                      </Link>
+                    )}
                   </span>
                 </div>
                 {(groupsByUser[m.id] || []).length > 0 && (

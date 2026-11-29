@@ -19,6 +19,8 @@ export default function MessagesPage() {
   const [messages, setMessages] = useState([]);
   const [loadingData, setLoadingData] = useState(true);
   const [tab, setTab] = useState('inbox'); // inbox | sent
+  const [blocked, setBlocked] = useState(new Set());
+  const [notice, setNotice] = useState('');
 
   useEffect(() => {
     if (loading) return;
@@ -67,8 +69,33 @@ export default function MessagesPage() {
       recipient: m.recipient_id ? profileMap.get(m.recipient_id) || null : null,
     }));
 
-    setMessages(withProfiles);
+    // Správy pre apartmán: odosielateľ vidí len svoju kópiu (bez toho, kto ju dostal).
+    let outbox = [];
+    if (tab === 'sent') {
+      const { data: ob } = await supabase.from('message_outbox').select('*').order('created_at', { ascending: false });
+      outbox = (ob || []).map((o) => ({ ...o, isOutbox: true }));
+    } else {
+      const { data: bl } = await supabase.from('message_blocks').select('blocked_id');
+      setBlocked(new Set((bl || []).map((b) => b.blocked_id)));
+    }
+
+    setMessages([...withProfiles, ...outbox].sort((a, b) => (a.created_at < b.created_at ? 1 : -1)));
     setLoadingData(false);
+  }
+
+  async function handleBlock(m) {
+    if (!window.confirm(t(lang, 'msgBlockConfirm').replace('{name}', m.sender?.full_name || '?'))) return;
+    await supabase.from('message_blocks').insert({ blocker_id: session.user.id, blocked_id: m.sender_id });
+    loadMessages();
+  }
+
+  async function handleReport(m) {
+    const reason = window.prompt(t(lang, 'msgReportPrompt'));
+    if (reason === null) return;
+    const alsoBlock = !blocked.has(m.sender_id) && window.confirm(t(lang, 'msgReportBlockToo'));
+    const { error } = await supabase.rpc('report_message', { p_message_id: m.id, p_reason: reason, p_block: alsoBlock });
+    setNotice(error ? t(lang, 'msgSendError').replace('{error}', error.message) : t(lang, 'msgReported'));
+    loadMessages();
   }
 
   useEffect(() => {
@@ -81,9 +108,9 @@ export default function MessagesPage() {
     loadMessages();
   }
 
-  async function handleDelete(id) {
+  async function handleDelete(id, isOutbox = false) {
     if (!window.confirm(t(lang, 'confirmDeleteMessage'))) return;
-    await supabase.from('messages').delete().eq('id', id);
+    await supabase.from(isOutbox ? 'message_outbox' : 'messages').delete().eq('id', id);
     loadMessages();
   }
 
@@ -124,6 +151,7 @@ export default function MessagesPage() {
           </button>
         </div>
 
+        {notice && <p className="text-sm text-harbor bg-sea/10 rounded-md px-3 py-2 mb-3">{notice}</p>}
         {loadingData ? (
           <p className="text-ink/60">{t(lang, 'loading')}</p>
         ) : messages.length === 0 ? (
@@ -132,7 +160,7 @@ export default function MessagesPage() {
           <div className="space-y-3">
             {messages.map((m) => (
               <div
-                key={m.id}
+                key={`${m.isOutbox ? 'o' : 'm'}-${m.id}`}
                 className={`card p-4 ${!m.is_read && tab === 'inbox' ? 'border-ochre' : ''}`}
                 onClick={() => {
                   if (tab === 'inbox' && !m.is_read) markRead(m.id);
@@ -140,21 +168,26 @@ export default function MessagesPage() {
               >
                 {m.subject && <p className="font-semibold text-harbor">{m.subject}</p>}
                 <p className="text-sm text-ink whitespace-pre-wrap mt-1">{m.content}</p>
-                <div className="flex items-center justify-between mt-2">
+                <div className="flex items-start justify-between gap-2 mt-2 flex-wrap">
                   <p className="text-xs text-ink/50">
                     {tab === 'sent' ? (
-                      <>
-                        {t(lang, 'to')}: {m.recipient_id ? m.recipient?.full_name : t(lang, 'allBoardMembers')}
-                      </>
+                      m.isOutbox ? (
+                        <>{t(lang, 'msgToApartmentLine').replace('{apt}', m.to_apartment)}</>
+                      ) : (
+                        <>
+                          {t(lang, 'to')}: {m.recipient_id ? m.recipient?.full_name : t(lang, 'allBoardMembers')}
+                        </>
+                      )
                     ) : (
                       <>
                         {t(lang, 'from')}: {m.sender?.full_name} · {m.sender?.apartment_number}
+                        {m.via_apartment && <> · {t(lang, 'msgViaApartment').replace('{apt}', m.via_apartment)}</>}
                       </>
                     )}
                     {' · '}
                     {formatDate(m.created_at, lang)}
                   </p>
-                  <div className="flex items-center gap-3 flex-shrink-0 ml-2">
+                  <div className="flex items-center gap-3 flex-wrap">
                     {tab === 'inbox' && m.sender_id && (
                       <button
                         onClick={(e) => {
@@ -172,10 +205,36 @@ export default function MessagesPage() {
                         {t(lang, 'replyPrivately')}
                       </button>
                     )}
+                    {tab === 'inbox' && m.sender_id && m.recipient_id === session?.user?.id && m.sender_id !== session?.user?.id && (
+                      <>
+                        {blocked.has(m.sender_id) ? (
+                          <span className="text-xs text-ink/50">{t(lang, 'msgBlocked')}</span>
+                        ) : (
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleBlock(m);
+                            }}
+                            className="text-xs text-ink/60 hover:text-red-700"
+                          >
+                            {t(lang, 'msgBlock')}
+                          </button>
+                        )}
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleReport(m);
+                          }}
+                          className="text-xs text-ink/60 hover:text-red-700"
+                        >
+                          {t(lang, 'msgReport')}
+                        </button>
+                      </>
+                    )}
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
-                        handleDelete(m.id);
+                        handleDelete(m.id, m.isOutbox);
                       }}
                       className="text-xs text-red-500 hover:text-red-700"
                     >

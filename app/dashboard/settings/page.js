@@ -20,12 +20,24 @@ export default function SettingsPage() {
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
   const [directoryVisible, setDirectoryVisible] = useState(false);
   const [spokenLanguages, setSpokenLanguages] = useState([]);
+  const [blocks, setBlocks] = useState([]);
+
+  async function loadBlocks() {
+    const { data } = await supabase.rpc('get_my_blocks');
+    setBlocks(data || []);
+  }
+
+  async function handleUnblock(id) {
+    await supabase.from('message_blocks').delete().eq('blocker_id', session.user.id).eq('blocked_id', id);
+    loadBlocks();
+  }
 
   useEffect(() => {
     if (profile) {
       setNotificationsEnabled(profile.notifications_enabled !== false);
       setDirectoryVisible(profile.directory_visible === true);
       setSpokenLanguages(profile.spoken_languages || []);
+      if (profile.status === 'approved') loadBlocks();
     }
   }, [profile]);
 
@@ -120,6 +132,7 @@ export default function SettingsPage() {
             <div>
               <h2 className="font-display text-lg text-harbor">{t(lang, 'directoryVisibleLabel')}</h2>
               <p className="text-sm text-ink/70 mt-1">{t(lang, 'directoryVisibleNote')}</p>
+              <p className="text-sm text-ink/70 mt-1">{t(lang, 'directoryMessagesNote')}</p>
             </div>
             <button
               onClick={handleToggleDirectory}
@@ -157,6 +170,7 @@ export default function SettingsPage() {
             <div>
               <h2 className="font-display text-lg text-harbor">{t(lang, 'emailNotificationsLabel')}</h2>
               <p className="text-sm text-ink/70 mt-1">{t(lang, 'emailNotificationsNote')}</p>
+              <p className="text-sm text-ink/70 mt-1">{t(lang, 'emailNotificationsMessagesNote')}</p>
               <p className="text-sm text-ink/70 mt-1">{t(lang, 'settingsNotificationsIntro')}</p>
               <p className="text-xs text-ink/50 mt-1">{t(lang, 'settingsNotificationsFuture')}</p>
             </div>
@@ -173,6 +187,25 @@ export default function SettingsPage() {
               />
             </button>
           </div>
+        </div>
+
+        <div className="card p-6 mb-6">
+          <h2 className="font-display text-lg text-harbor mb-1">{t(lang, 'blockedPeopleTitle')}</h2>
+          <p className="text-sm text-ink/70 mb-3">{t(lang, 'blockedPeopleNote')}</p>
+          {blocks.length === 0 ? (
+            <p className="text-sm text-ink/50">{t(lang, 'blockedPeopleNone')}</p>
+          ) : (
+            <ul className="divide-y divide-sand">
+              {blocks.map((b) => (
+                <li key={b.blocked_id} className="flex items-center justify-between py-2 gap-2">
+                  <span className="text-sm text-ink">{b.full_name}</span>
+                  <button className="btn-secondary text-xs" onClick={() => handleUnblock(b.blocked_id)}>
+                    {t(lang, 'unblock')}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         <div className="card p-6 mb-6">
