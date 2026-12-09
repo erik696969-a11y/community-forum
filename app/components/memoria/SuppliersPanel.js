@@ -353,7 +353,6 @@ export default function SuppliersPanel({ lang, onChanged, start = null }) {
                           <Stars value={avg} /> <span className="text-xs text-ink/50">({supplierRatings.length})</span>
                         </span>
                       )}
-                      {!s.conflict_of_interest_checked && <Pill tone="ochre">{mt(lang, 'conflictNotChecked')}</Pill>}
                     </div>
                     <p className="text-sm text-ink/70 mt-2">
                       {[s.contact_person, s.phone, s.email].filter(Boolean).join(' · ')}

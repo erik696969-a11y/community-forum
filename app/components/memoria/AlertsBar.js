@@ -162,12 +162,6 @@ export default function AlertsBar({ lang, refreshKey, onOpenTab, limit = 12 }) {
         }
       }
 
-      for (const s of sRes.data || []) {
-        if (!s.conflict_of_interest_checked) {
-          list.push({ key: `s-${s.id}`, tone: 'neutral', tab: 'suppliers', sort: '99', text: mt(lang, 'alertConflict', { name: s.name }) });
-        }
-      }
-
       list.sort((a, b) => (a.sort < b.sort ? -1 : a.sort > b.sort ? 1 : 0));
       setAlerts(list);
     })();
