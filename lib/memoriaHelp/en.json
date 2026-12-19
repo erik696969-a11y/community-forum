@@ -643,7 +643,7 @@
       "Click \"🖨 Print / PDF\" and choose a printer or \"Save as PDF\".",
       "Section 10 lists what must be handed over outside the system (keys, bank signatures, original documents)."
     ],
-    "tips": []
+    "tips": ["To send it by email, click \"✉️ Send by email\", tick a copy to yourself and/or type other addresses, then \"Send\". The pack contains internal board information."]
   },
   "activity": {
     "title": "See who changed what",

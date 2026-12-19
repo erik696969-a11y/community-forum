@@ -4,13 +4,13 @@
 // Jedným klikom poskladá z Memorie všetko, čo nové vedenie potrebuje v prvý deň.
 // Iba fakty zo záznamov — nenahrádza knihu zápisníc ani účtovníctvo administrátora.
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { supabase } from '../../../lib/supabaseClient';
 import { mandateState } from '../../../lib/memoriaMandates';
 import { budgetStatus, reserveStatus } from '../../../lib/memoriaBudget';
 import { formatDate } from '../../../lib/formatDate';
 import { mt, todayIso, addDaysIso, addMonthsIso, formatMoney, OPEN_TASK_STATUSES } from '../../../lib/memoriaI18n';
-import { DemoPill } from './MemoriaUi';
+import { DemoPill, ErrorBox } from './MemoriaUi';
 import { buildTimeline } from './timeline';
 import { noticeDeadline } from './ContractsPanel';
 
@@ -49,7 +49,85 @@ function Table({ head, rows, empty }) {
   );
 }
 
+function EmailForm({ lang, articleRef, onClose }) {
+  const [own, setOwn] = useState('');
+  const [includeSelf, setIncludeSelf] = useState(true);
+  const [to, setTo] = useState('');
+  const [note, setNote] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => setOwn(data?.session?.user?.email || ''));
+  }, []);
+
+  async function send() {
+    setError('');
+    setMessage('');
+    const extra = to.split(/[\s,;]+/).filter(Boolean);
+    if (!(includeSelf && own) && extra.length === 0) return setError(mt(lang, 'handoverEmailNoRecipient'));
+    if (extra.length > 5) return setError(mt(lang, 'handoverEmailTooMany'));
+    setBusy(true);
+    try {
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+      const res = await fetch('/api/memoria/handover-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token || ''}` },
+        body: JSON.stringify({ lang, includeSelf: includeSelf && Boolean(own), to, note, html: articleRef.current?.innerHTML || '' }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        if (json.invalid?.length) throw new Error(mt(lang, 'handoverEmailInvalid', { list: json.invalid.join(', ') }));
+        throw new Error(json.error || res.statusText);
+      }
+      setMessage(mt(lang, 'handoverEmailSent', { to: (json.to || []).join(', ') }));
+      setTo('');
+      setNote('');
+    } catch (e) {
+      setError(mt(lang, 'saveError', { error: e.message }));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="card p-4 mb-4 space-y-3 print:hidden">
+      <div className="flex items-start justify-between gap-3">
+        <p className="text-sm font-semibold text-harbor">✉️ {mt(lang, 'handoverEmailTitle')}</p>
+        <button className="text-ink/50 hover:text-ink text-sm" onClick={onClose} aria-label="×">✕</button>
+      </div>
+      <p className="text-xs text-ochre">{mt(lang, 'handoverEmailWarn')}</p>
+      {own && (
+        <label className="flex items-center gap-2 text-sm text-ink">
+          <input type="checkbox" checked={includeSelf} onChange={(e) => setIncludeSelf(e.target.checked)} />
+          {mt(lang, 'handoverEmailSelf', { email: own })}
+        </label>
+      )}
+      <label className="block text-sm text-ink">
+        {mt(lang, 'handoverEmailOthers')}
+        <input type="text" inputMode="email" className="input-field mt-1 w-full" value={to} onChange={(e) => setTo(e.target.value)} placeholder="name@example.com" />
+      </label>
+      <label className="block text-sm text-ink">
+        {mt(lang, 'handoverEmailNote')}
+        <textarea className="input-field mt-1 w-full" rows={3} maxLength={2000} value={note} onChange={(e) => setNote(e.target.value)} />
+      </label>
+      <div className="flex items-center gap-3 flex-wrap">
+        <button className="btn-primary text-sm" disabled={busy} onClick={send}>
+          {busy ? mt(lang, 'handoverEmailSending') : mt(lang, 'handoverEmailSend')}
+        </button>
+        {message && <p className="text-sm text-sea">{message}</p>}
+      </div>
+      <ErrorBox message={error} />
+    </div>
+  );
+}
+
 export default function HandoverPanel({ lang, profile }) {
+  const articleRef = useRef(null);
+  const [emailOpen, setEmailOpen] = useState(false);
   const [d, setD] = useState(null);
 
   useEffect(() => {
@@ -148,10 +226,15 @@ export default function HandoverPanel({ lang, profile }) {
     <div>
       <div className="flex items-start justify-between gap-3 flex-wrap mb-4 print:hidden">
         <p className="text-sm text-ink/60 max-w-xl">{mt(lang, 'handoverIntro')}</p>
-        <button className="btn-primary text-sm" onClick={() => window.print()}>🖨 {mt(lang, 'print')}</button>
+        <div className="flex gap-2 flex-wrap">
+          <button className="btn-secondary text-sm" onClick={() => setEmailOpen((o) => !o)}>✉️ {mt(lang, 'handoverEmailBtn')}</button>
+          <button className="btn-primary text-sm" onClick={() => window.print()}>🖨 {mt(lang, 'print')}</button>
+        </div>
       </div>
 
-      <article className="card p-6 print:shadow-none print:border-0 print:p-0">
+      {emailOpen && <EmailForm lang={lang} articleRef={articleRef} onClose={() => setEmailOpen(false)} />}
+
+      <article ref={articleRef} className="card p-6 print:shadow-none print:border-0 print:p-0">
         <p className="text-sm text-ink/60">{mt(lang, 'communityName')}</p>
         <h2 className="font-display text-2xl text-harbor mt-1">📦 {mt(lang, 'tabHandover')}</h2>
         <p className="text-xs text-ink/50 mt-1">

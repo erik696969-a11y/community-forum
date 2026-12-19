@@ -643,7 +643,7 @@
       "Klicken Sie auf \"🖨 Drucken / PDF\" und wählen Sie einen Drucker oder \"Als PDF speichern\".",
       "Abschnitt 10 listet auf, was außerhalb des Systems übergeben werden muss (Schlüssel, Bankvollmachten, Originaldokumente)."
     ],
-    "tips": []
+    "tips": ["Zum Versand per E-Mail auf \"✉️ Per E-Mail senden\" klicken, Kopie an sich selbst ankreuzen und/oder weitere Adressen eingeben, dann \"Senden\". Das Paket enthält interne Vorstandsinformationen."]
   },
   "activity": {
     "title": "Sehen, wer was geändert hat",

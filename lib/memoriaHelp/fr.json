@@ -643,7 +643,7 @@
       "Cliquez sur \"🖨 Imprimer / PDF\" et choisissez une imprimante ou \"Enregistrer au format PDF\".",
       "La section 10 liste ce qui doit être transmis en dehors du système (clés, signatures bancaires, documents originaux)."
     ],
-    "tips": []
+    "tips": ["Pour l’envoyer par e-mail, cliquez sur \"✉️ Envoyer par e-mail\", cochez la copie pour vous et/ou saisissez d’autres adresses, puis \"Envoyer\". Le dossier contient des informations internes du conseil."]
   },
   "activity": {
     "title": "Voir qui a modifié quoi",

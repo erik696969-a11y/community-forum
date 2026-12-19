@@ -643,7 +643,7 @@
       "Haga clic en \"🖨 Imprimir / PDF\" y elija una impresora o \"Guardar como PDF\".",
       "La sección 10 enumera lo que debe entregarse fuera del sistema (llaves, firmas bancarias, documentos originales)."
     ],
-    "tips": []
+    "tips": ["Para enviarlo por correo, pulse \"✉️ Enviar por correo\", marque la copia para usted y/o escriba otras direcciones y pulse \"Enviar\". El dossier contiene información interna de la Junta."]
   },
   "activity": {
     "title": "Ver quién cambió qué",
