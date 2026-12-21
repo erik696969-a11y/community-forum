@@ -2,6 +2,7 @@ import './globals.css';
 import { Analytics } from '@vercel/analytics/next';
 import Footer from './components/Footer';
 import BrandFooter from './components/BrandFooter';
+import UpdateChecker from './components/UpdateChecker';
 import { brandConfig } from '../lib/brandConfig';
 
 export const metadata = {
@@ -43,6 +44,7 @@ export default function RootLayout({ children }) {
         {children}
         <Footer />
         <BrandFooter />
+        <UpdateChecker />
         <Analytics />
       </body>
     </html>

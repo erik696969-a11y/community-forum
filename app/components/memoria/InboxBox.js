@@ -30,6 +30,32 @@ async function postJson(url, body) {
   return json;
 }
 
+// Jazyk diktovania: predvolene jazyk aplikácie (nie telefónu); dá sa zmeniť a zapamätá sa.
+const DICTATION_LANGS = [
+  { code: 'en-GB', label: 'English' },
+  { code: 'es-ES', label: 'Español' },
+  { code: 'fr-FR', label: 'Français' },
+  { code: 'de-DE', label: 'Deutsch' },
+];
+const APP_TO_DICTATION = { en: 'en-GB', es: 'es-ES', fr: 'fr-FR', de: 'de-DE' };
+const DICTATION_KEY = 'memoriaDictationLang';
+
+function dictationOptions() {
+  const list = [...DICTATION_LANGS];
+  const device = typeof navigator !== 'undefined' ? navigator.language : '';
+  if (device && !list.some((l) => l.code.slice(0, 2) === device.slice(0, 2).toLowerCase())) {
+    let label = device;
+    try {
+      const name = new Intl.DisplayNames([device], { type: 'language' }).of(device.slice(0, 2));
+      if (name) label = name.charAt(0).toUpperCase() + name.slice(1);
+    } catch {
+      // ponecháme kód jazyka
+    }
+    list.push({ code: device, label });
+  }
+  return list;
+}
+
 function speechRecognition() {
   if (typeof window === 'undefined') return null;
   return window.SpeechRecognition || window.webkitSpeechRecognition || null;
@@ -45,6 +71,8 @@ export default function InboxBox({ lang, onStart, onOpenTab }) {
   const [error, setError] = useState('');
   const [listening, setListening] = useState(false);
   const [dictationNote, setDictationNote] = useState('');
+  const [dictationLang, setDictationLang] = useState(APP_TO_DICTATION[lang] || 'en-GB');
+  const [dictationLangs, setDictationLangs] = useState(DICTATION_LANGS);
   const [proposal, setProposal] = useState(null);
   const [removed, setRemoved] = useState({});
   const [corrections, setCorrections] = useState([]);
@@ -54,6 +82,18 @@ export default function InboxBox({ lang, onStart, onOpenTab }) {
   const [savedCount, setSavedCount] = useState(0);
 
   useEffect(() => () => recognizer.current?.stop(), []);
+  useEffect(() => {
+    const options = dictationOptions();
+    setDictationLangs(options);
+    const saved = window.localStorage.getItem(DICTATION_KEY);
+    if (saved && options.some((o) => o.code === saved)) setDictationLang(saved);
+  }, []);
+
+  function chooseDictationLang(code) {
+    setDictationLang(code);
+    window.localStorage.setItem(DICTATION_KEY, code);
+    if (listening) recognizer.current?.stop();
+  }
 
   function reset() {
     setText('');
@@ -67,7 +107,7 @@ export default function InboxBox({ lang, onStart, onOpenTab }) {
     setCorrection('');
   }
 
-  // Diktovanie cez prehliadač; jazyk zariadenia, aby každý mohol hovoriť po svojom.
+  // Diktovanie cez prehliadač v zvolenom jazyku (predvolene jazyk aplikácie).
   function toggleDictation() {
     setDictationNote('');
     if (listening) {
@@ -80,7 +120,7 @@ export default function InboxBox({ lang, onStart, onOpenTab }) {
       return;
     }
     const rec = new SR();
-    rec.lang = (typeof navigator !== 'undefined' && navigator.language) || 'en-GB';
+    rec.lang = dictationLang;
     rec.continuous = true;
     rec.interimResults = false;
     rec.onresult = (e) => {
@@ -386,15 +426,15 @@ export default function InboxBox({ lang, onStart, onOpenTab }) {
         <h2 className="font-display text-3xl text-harbor">{mt(lang, 'inboxTitle')}</h2>
         <p className="text-base text-ink/70 mt-1">{mt(lang, 'inboxIntro')}</p>
       </div>
-      <div className="relative">
+      <div>
         <textarea
-          className="input-field w-full text-lg leading-relaxed min-h-[160px] pb-14"
+          className="input-field w-full text-lg leading-relaxed min-h-[160px]"
           placeholder={mt(lang, 'inboxPlaceholder')}
           aria-label={mt(lang, 'inboxTitle')}
           value={text}
           onChange={(e) => setText(e.target.value)}
         />
-        <div className="absolute left-2 bottom-2 flex gap-2">
+        <div className="flex flex-wrap gap-2 mt-2">
           <button
             type="button"
             onClick={toggleDictation}
@@ -404,6 +444,17 @@ export default function InboxBox({ lang, onStart, onOpenTab }) {
           >
             <Icon name="mic" size={20} /> {listening ? mt(lang, 'inboxStopDictate') : mt(lang, 'inboxDictate')}
           </button>
+          <select
+            value={dictationLang}
+            onChange={(e) => chooseDictationLang(e.target.value)}
+            aria-label={mt(lang, 'inboxDictationLang')}
+            title={mt(lang, 'inboxDictationLang')}
+            className="h-11 rounded-full bg-white border border-sand-dark text-harbor text-sm font-semibold px-2"
+          >
+            {dictationLangs.map((o) => (
+              <option key={o.code} value={o.code}>{o.label}</option>
+            ))}
+          </select>
           <button
             type="button"
             onClick={() => picker.current?.click()}

@@ -1,5 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Verzia zabudovaná do prehliadača; UpdateChecker ju porovná s /api/version.
+  env: {
+    NEXT_PUBLIC_APP_VERSION: process.env.VERCEL_GIT_COMMIT_SHA || 'dev',
+  },
   images: {
     remotePatterns: [
       {
