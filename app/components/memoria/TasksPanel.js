@@ -228,14 +228,16 @@ export default function TasksPanel({ lang, onChanged, presetDecisionId = null, s
     onChanged?.();
   }
 
-  async function changeStatus(t, newStatus) {
+  // quick = rýchle tlačidlo (Začaté / Hotové): bez vyskakovacieho okna, poznámka sa dá
+  // dopísať v poli „Poznámka“. Výber zo zoznamu sa po poznámke pýta ako doteraz.
+  async function changeStatus(t, newStatus, { quick = false } = {}) {
     if (newStatus === t.status) return;
     let blockedReason = null;
     if (newStatus === 'blocked') {
       blockedReason = window.prompt(mt(lang, 'blockedReason'));
       if (!blockedReason || !blockedReason.trim()) return;
     }
-    const note = newStatus === 'blocked' ? blockedReason : window.prompt(mt(lang, 'statusNotePrompt'));
+    const note = newStatus === 'blocked' ? blockedReason : quick ? '' : window.prompt(mt(lang, 'statusNotePrompt'));
     if (note === null) return; // zrušené
     const patch = {
       status: newStatus,
@@ -504,7 +506,12 @@ export default function TasksPanel({ lang, onChanged, presetDecisionId = null, s
                 </div>
                 {editingId === null && isOpen && (
                   <div className="flex gap-2 mt-3">
-                    <button type="button" className="btn-primary text-sm flex-1 min-h-[44px]" onClick={() => changeStatus(t, 'done')}>
+                    {t.status === 'not_started' && (
+                      <button type="button" className="btn-secondary text-sm flex-1 min-h-[44px]" onClick={() => changeStatus(t, 'in_progress', { quick: true })}>
+                        {mt(lang, 'taskStartBtn')}
+                      </button>
+                    )}
+                    <button type="button" className="btn-primary text-sm flex-1 min-h-[44px]" onClick={() => changeStatus(t, 'done', { quick: true })}>
                       {mt(lang, 'taskDoneBtn')}
                     </button>
                     <button
