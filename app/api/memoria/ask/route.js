@@ -80,7 +80,7 @@ export async function POST(request) {
     if (rlError) return Response.json({ error: 'Temporarily unavailable' }, { status: 503 });
     if (!allowed) return Response.json({ error: 'Daily limit reached' }, { status: 429 });
 
-    const [s, r, c, t, q, i, d, tk, o, m, mi, docs, md, bg, bl, rm, cs] = await Promise.all([
+    const [s, r, c, t, q, i, d, tk, tu, o, m, mi, docs, md, bg, bl, rm, cs] = await Promise.all([
       db.from('memoria_suppliers').select('*'),
       db.from('memoria_supplier_ratings').select('*'),
       db.from('memoria_contracts').select('*'),
@@ -89,6 +89,7 @@ export async function POST(request) {
       db.from('memoria_invoices').select('supplier_id, invoice_number, invoice_date, due_date, paid_on, total_amount, category, funding_source, payment_status, description, is_urgent_unbudgeted, urgency_reason, ratified_by_decision_id, is_demo'),
       db.from('memoria_decisions').select('*'),
       db.from('memoria_tasks').select('*'),
+      db.from('memoria_task_updates').select('task_id, note, created_at, is_demo'),
       db.from('memoria_obligations').select('*'),
       db.from('memoria_meetings').select('*'),
       db.from('memoria_meeting_items').select('*'),
@@ -103,7 +104,7 @@ export async function POST(request) {
     const context = buildMemoriaContext(
       {
         suppliers: s.data, ratings: r.data, contracts: c.data, tenders: t.data, quotes: q.data, invoices: i.data,
-        decisions: d.data, tasks: tk.data, obligations: o.data, meetings: m.data, meetingItems: mi.data, mandates: md.data, budgets: bg.data, budgetLines: bl.data, reserveMovements: rm.data, cases: cs.data,
+        decisions: d.data, tasks: tk.data, taskUpdates: tu.data, obligations: o.data, meetings: m.data, meetingItems: mi.data, mandates: md.data, budgets: bg.data, budgetLines: bl.data, reserveMovements: rm.data, cases: cs.data,
       },
       today
     );
